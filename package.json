@@ -1,0 +1,17 @@
+{
+  "name": "goker-ui-registry",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Central static registry and showcase hub for ui.goker.dev — The Return of the Living Dead series.",
+  "type": "module",
+  "license": "MIT",
+  "author": "goker <https://github.com/gokerDEV>",
+  "homepage": "https://ui.goker.dev",
+  "scripts": {
+    "dev": "bun scripts/sync.ts && bun scripts/dev.ts",
+    "sync": "bun scripts/sync.ts",
+    "sync:remote": "bun scripts/sync.ts --remote",
+    "build": "bun scripts/sync.ts && rm -rf dist && bun build index.html --outdir dist --minify && cp CNAME dist/CNAME && cp -r r dist/r",
+    "build:ci": "bun scripts/sync.ts --remote && rm -rf dist && bun build index.html --outdir dist --minify && cp CNAME dist/CNAME && cp -r r dist/r"
+  }
+}
