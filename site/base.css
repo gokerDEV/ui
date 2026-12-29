@@ -280,6 +280,26 @@ h2 {
   gap: 20px;
 }
 
+.cards.is-masonry {
+  display: block;
+  columns: 2 460px;
+  column-gap: 20px;
+}
+
+.cards.is-masonry > .card {
+  display: inline-flex;
+  inline-size: 100%;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin-block-end: 20px;
+}
+
+@media (max-width: 980px) {
+  .cards.is-masonry {
+    columns: 1;
+  }
+}
+
 .card {
   border: 1px solid var(--border);
   border-radius: 12px;
