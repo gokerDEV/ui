@@ -36,10 +36,11 @@
       "title": "droparea",
       "year": 2011,
       "legacy": "jQuery Plugin",
-      "status": "upcoming",
-      "description": "Accessible drag-and-drop image & file upload zone without jQuery.",
+      "status": "live",
+      "description": "Zero-dependency accessible drag-and-drop file & image upload zone (<drop-area> Web Component + copy-paste components for coss ui, shadcn/ui, and React Spectrum 2).",
       "demoUrl": "https://gokerdev.github.io/droparea/",
       "repoUrl": "https://github.com/gokerDEV/droparea",
+      "legacyUrl": "https://github.com/gokerDEV/droparea/tree/legacy-2011",
       "ecosystems": ["coss", "shadcn", "spectrum"]
     },
     {
