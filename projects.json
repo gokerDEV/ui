@@ -48,12 +48,13 @@
       "repo": "donateme",
       "branch": "master",
       "title": "donateme",
-      "year": 2012,
-      "legacy": "JS Widget",
-      "status": "upcoming",
-      "description": "Minimal multi-provider open-source support and tip widget.",
+      "year": 2014,
+      "legacy": "PHP / jQuery",
+      "status": "live",
+      "description": "Zero-dependency multi-provider open-source support, tipping, crypto copy, and fundraising goal widget (<donate-me> Web Component + copy-paste components for coss ui, shadcn/ui, and React Spectrum 2).",
       "demoUrl": "https://gokerdev.github.io/donateme/",
       "repoUrl": "https://github.com/gokerDEV/donateme",
+      "legacyUrl": "https://github.com/gokerDEV/donateme/tree/legacy-2014",
       "ecosystems": ["coss", "shadcn", "spectrum"]
     },
     {
