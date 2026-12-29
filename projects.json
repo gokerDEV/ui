@@ -22,10 +22,11 @@
       "title": "canvasResize",
       "year": 2012,
       "legacy": "HTML5 Canvas",
-      "status": "upcoming",
-      "description": "Client-side image resize and compression powered by modern Canvas / OffscreenCanvas APIs.",
+      "status": "live",
+      "description": "Zero-dependency client-side image resize, crop, rotate, and WebP/JPEG/PNG/AVIF conversion + copy-paste components for coss ui, shadcn/ui, and React Spectrum 2.",
       "demoUrl": "https://gokerdev.github.io/canvasResize/",
       "repoUrl": "https://github.com/gokerDEV/canvasResize",
+      "legacyUrl": "https://github.com/gokerDEV/canvasResize/tree/legacy-2012",
       "ecosystems": ["coss", "shadcn", "spectrum"]
     },
     {
