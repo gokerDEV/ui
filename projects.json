@@ -63,10 +63,11 @@
       "title": "flipclock",
       "year": 2012,
       "legacy": "jQuery / CSS3",
-      "status": "upcoming",
-      "description": "Accessible mechanical split-flap clock and countdown component.",
+      "status": "live",
+      "description": "Zero-dependency accessible mechanical split-flap clock, countdown, and stopwatch (<flip-clock> Web Component + copy-paste components for coss ui, shadcn/ui, and React Spectrum 2).",
       "demoUrl": "https://gokerdev.github.io/flipclock/",
       "repoUrl": "https://github.com/gokerDEV/flipclock",
+      "legacyUrl": "https://github.com/gokerDEV/flipclock/tree/legacy-2012",
       "ecosystems": ["coss", "shadcn", "spectrum"]
     }
   ]
