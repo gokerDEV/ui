@@ -6,7 +6,7 @@
       "name": "goker-ui-registry",
       "dependencies": {
         "@goker/canvasresize": "^2.0.0",
-        "@goker/flipclock": "^3.0.0",
+        "@goker/flipclock": "^3.0.2",
         "donateme": "^2.0.1",
         "droparea": "^2.0.0",
         "f4player": "^2.0.2",
@@ -16,7 +16,7 @@
   "packages": {
     "@goker/canvasresize": ["@goker/canvasresize@2.0.0", "", {}, "sha512-b0TKu3wAKlBBvDMSLhqh7EpXaMZnJTxzMu7gSCHUwvGkdfdIWBaxnPSaBCHv8huvyt5p+LCr1XHfsNr5rlPE6g=="],
 
-    "@goker/flipclock": ["@goker/flipclock@3.0.0", "", {}, "sha512-hjfNectcZQ5CId2KWU9sYGF+/s26bM2sHctZgInEYd2XKH4DrpnQpRmg/Hd8bxdGFuWs0XkCwDAdZYYmGW946Q=="],
+    "@goker/flipclock": ["@goker/flipclock@3.0.2", "", {}, "sha512-PzNe3ml1JuwfbQTRGj6nYdZDS9pi6LmXYN/hvo56sylltfOG5y3rfXn1KXiiHvmZIxuJGDZXFPJKxHe5cl8l4g=="],
 
     "donateme": ["donateme@2.0.1", "", {}, "sha512-k2n/9giXqQ3zXiKFQExDrmGKaGuCKw9yxBVPa0HSbla4ED7xncundsZS5pPFkJyxNdU/u2cxm8MwLDZop8OAyA=="],
 
