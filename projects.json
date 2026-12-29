@@ -70,6 +70,20 @@
       "repoUrl": "https://github.com/gokerDEV/flipclock",
       "legacyUrl": "https://github.com/gokerDEV/flipclock/tree/legacy-2012",
       "ecosystems": ["coss", "shadcn", "spectrum"]
+    },
+    {
+      "id": "blackboard",
+      "repo": "blackboard",
+      "branch": "master",
+      "title": "blackboard",
+      "year": 2013,
+      "legacy": "Chrome / Zepto",
+      "status": "live",
+      "description": "Zero-dependency real-time collaborative meeting whiteboard with deterministic linear operation log, live cursors, per-author undo, and replay scrubber (<black-board> + coss ui, shadcn/ui, React Spectrum 2).",
+      "demoUrl": "https://gokerdev.github.io/blackboard/",
+      "repoUrl": "https://github.com/gokerDEV/blackboard",
+      "legacyUrl": "https://github.com/gokerDEV/blackboard/tree/legacy-2013",
+      "ecosystems": ["coss", "shadcn", "spectrum"]
     }
   ]
 }

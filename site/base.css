@@ -364,6 +364,111 @@ drop-area {
   --da-primary-fg: var(--active-fg);
 }
 
+black-board {
+  --bb-bg: var(--surface);
+  --bb-board-bg: var(--bg);
+  --bb-grid: var(--grid-line);
+  --bb-surface: var(--bg);
+  --bb-border: var(--border);
+  --bb-border-strong: var(--border-strong);
+  --bb-fg: var(--text);
+  --bb-muted: var(--muted);
+  --bb-accent: var(--active-bg);
+  --bb-accent-fg: var(--active-fg);
+}
+
+.card-preview black-board {
+  width: 100%;
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  max-inline-size: 68ch;
+}
+
+/* ── Graveyard (R.I.P. Buried Projects) ───────────────────────────────────── */
+
+.graveyard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.tombstone {
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tomb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tomb-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tomb-cross {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.tomb-epitaph {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  font-style: italic;
+  flex: 1 0 auto;
+}
+
+.tomb-alt-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.cli-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.65;
+  overflow-x: auto;
+  color: var(--text);
+}
+
+.cli-box code {
+  display: block;
+  white-space: pre;
+}
+
 .card.is-upcoming {
   opacity: 0.65;
 }

@@ -22,6 +22,7 @@
         <div class="frame-inner has-dots header-bar">
           <a class="brand-root" href="./index.html">ui.goker.dev</a>
           <div class="header-actions">
+            <a class="nav-link" href="#graveyard">Graveyard</a>
             <a class="nav-link" href="./r/registry.json" target="_blank" rel="noreferrer">registry.json</a>
             <a class="nav-link" href="https://github.com/gokerDEV" target="_blank" rel="noreferrer">GitHub</a>
             <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle theme"></button>
@@ -34,19 +35,22 @@
       <main class="frame-inner has-dots page">
         <section class="intro">
           <div class="eyebrow">
-            <span class="tag">Static UI Registry · 5/5 Live</span>
+            <span class="tag">Static UI Registry · 6 UI + 1 CLI Resurrected · 3 Buried</span>
             <span>Native · coss ui · shadcn/ui · React Spectrum 2</span>
           </div>
           <h1>The Return of the Living Dead</h1>
           <p class="lead">
-            Five 10+ year-old abandoned open-source projects brought back to life as zero-dependency Web Components and
-            copy-paste React components — try every live component right below or install from
+            10+ year-old abandoned open-source projects brought back to life as zero-dependency Web Components,
+            copy-paste React components, and standalone binaries — try every live component below or install from
             <code>ui.goker.dev/r/</code>.
           </p>
         </section>
 
         <section>
-          <h2>Components</h2>
+          <div class="section-head">
+            <h2>Resurrected UI Components</h2>
+            <p class="section-sub">Every card embeds the real, zero-dependency Web Component live in the page.</p>
+          </div>
           <div class="cards">
             <!-- 1. f4Player -->
             <article class="card">
@@ -70,23 +74,11 @@
               <div class="cli-list">
                 <div class="cli-row">
                   <code>bunx shadcn@latest add https://ui.goker.dev/r/coss/f4-player.json</code>
-                  <button
-                    type="button"
-                    class="pill-btn"
-                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/coss/f4-player.json"
-                  >
-                    Copy
-                  </button>
+                  <button type="button" class="pill-btn" data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/coss/f4-player.json">Copy</button>
                 </div>
                 <div class="cli-row">
                   <code>bunx shadcn@latest add https://ui.goker.dev/r/shadcn/f4-player.json</code>
-                  <button
-                    type="button"
-                    class="pill-btn"
-                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/shadcn/f4-player.json"
-                  >
-                    Copy
-                  </button>
+                  <button type="button" class="pill-btn" data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/shadcn/f4-player.json">Copy</button>
                 </div>
               </div>
               <div class="card-actions">
@@ -106,29 +98,17 @@
                 <canvas-resize demo skin="minimal" width="800" quality="82" format="image/webp"></canvas-resize>
               </div>
               <p class="card-desc">
-                Client-side image resize, crop, rotate, and WebP/JPEG/PNG/AVIF conversion via
-                <code>createImageBitmap</code> &amp; <code>OffscreenCanvas</code> — no jQuery, no <code>exif.js</code>.
+                Interactive 60fps canvas cropper (8 handles, pan, wheel/pinch zoom, circle mask, rotate, straighten,
+                flip) + progressive WebP/JPEG/PNG/AVIF export — zero dependencies.
               </p>
               <div class="cli-list">
                 <div class="cli-row">
                   <code>bunx shadcn@latest add https://ui.goker.dev/r/coss/canvas-resize.json</code>
-                  <button
-                    type="button"
-                    class="pill-btn"
-                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/coss/canvas-resize.json"
-                  >
-                    Copy
-                  </button>
+                  <button type="button" class="pill-btn" data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/coss/canvas-resize.json">Copy</button>
                 </div>
                 <div class="cli-row">
                   <code>bunx shadcn@latest add https://ui.goker.dev/r/shadcn/canvas-resize.json</code>
-                  <button
-                    type="button"
-                    class="pill-btn"
-                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/shadcn/canvas-resize.json"
-                  >
-                    Copy
-                  </button>
+                  <button type="button" class="pill-btn" data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/shadcn/canvas-resize.json">Copy</button>
                 </div>
               </div>
               <div class="card-actions">
@@ -138,7 +118,37 @@
               </div>
             </article>
 
-            <!-- 3. droparea -->
+            <!-- 3. blackboard -->
+            <article class="card">
+              <div class="card-top">
+                <h3 class="card-title">blackboard</h3>
+                <span class="status-pill is-live">live · 2013 -&gt; 2026</span>
+              </div>
+              <div class="card-preview">
+                <black-board room="ui-hub" user="You" color="#38bdf8" skin="classic-2013"></black-board>
+              </div>
+              <p class="card-desc">
+                Real-time collaborative meeting whiteboard (<code>&lt;black-board&gt;</code>) with deterministic linear
+                operation log, live cursors, per-author undo, laser pointer, replay scrubber, and WebSocket relay.
+              </p>
+              <div class="cli-list">
+                <div class="cli-row">
+                  <code>bunx shadcn@latest add https://ui.goker.dev/r/coss/blackboard.json</code>
+                  <button type="button" class="pill-btn" data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/coss/blackboard.json">Copy</button>
+                </div>
+                <div class="cli-row">
+                  <code>bunx shadcn@latest add https://ui.goker.dev/r/shadcn/blackboard.json</code>
+                  <button type="button" class="pill-btn" data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/shadcn/blackboard.json">Copy</button>
+                </div>
+              </div>
+              <div class="card-actions">
+                <a class="pill-btn is-primary" href="https://gokerdev.github.io/blackboard/" target="_blank" rel="noreferrer">Open 2-User Demo</a>
+                <a class="pill-btn" href="https://github.com/gokerDEV/blackboard" target="_blank" rel="noreferrer">GitHub (live)</a>
+                <a class="pill-btn" href="https://github.com/gokerDEV/blackboard/tree/legacy-2013" target="_blank" rel="noreferrer">2013 (dead)</a>
+              </div>
+            </article>
+
+            <!-- 4. droparea -->
             <article class="card">
               <div class="card-top">
                 <h3 class="card-title">droparea</h3>
@@ -154,23 +164,11 @@
               <div class="cli-list">
                 <div class="cli-row">
                   <code>bunx shadcn@latest add https://ui.goker.dev/r/coss/droparea.json</code>
-                  <button
-                    type="button"
-                    class="pill-btn"
-                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/coss/droparea.json"
-                  >
-                    Copy
-                  </button>
+                  <button type="button" class="pill-btn" data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/coss/droparea.json">Copy</button>
                 </div>
                 <div class="cli-row">
                   <code>bunx shadcn@latest add https://ui.goker.dev/r/shadcn/droparea.json</code>
-                  <button
-                    type="button"
-                    class="pill-btn"
-                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/shadcn/droparea.json"
-                  >
-                    Copy
-                  </button>
+                  <button type="button" class="pill-btn" data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/shadcn/droparea.json">Copy</button>
                 </div>
               </div>
               <div class="card-actions">
@@ -180,7 +178,7 @@
               </div>
             </article>
 
-            <!-- 4. flipclock -->
+            <!-- 5. flipclock -->
             <article class="card">
               <div class="card-top">
                 <h3 class="card-title">flipclock</h3>
@@ -196,23 +194,11 @@
               <div class="cli-list">
                 <div class="cli-row">
                   <code>bunx shadcn@latest add https://ui.goker.dev/r/coss/flipclock.json</code>
-                  <button
-                    type="button"
-                    class="pill-btn"
-                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/coss/flipclock.json"
-                  >
-                    Copy
-                  </button>
+                  <button type="button" class="pill-btn" data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/coss/flipclock.json">Copy</button>
                 </div>
                 <div class="cli-row">
                   <code>bunx shadcn@latest add https://ui.goker.dev/r/shadcn/flipclock.json</code>
-                  <button
-                    type="button"
-                    class="pill-btn"
-                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/shadcn/flipclock.json"
-                  >
-                    Copy
-                  </button>
+                  <button type="button" class="pill-btn" data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/shadcn/flipclock.json">Copy</button>
                 </div>
               </div>
               <div class="card-actions">
@@ -222,7 +208,7 @@
               </div>
             </article>
 
-            <!-- 5. donateme -->
+            <!-- 6. donateme -->
             <article class="card">
               <div class="card-top">
                 <h3 class="card-title">donateme</h3>
@@ -241,34 +227,117 @@
               </div>
               <p class="card-desc">
                 Multi-provider open-source support, tipping, and fundraising goal widget (<code>&lt;donate-me&gt;</code>)
-                with GitHub Sponsors, Buy Me a Coffee, PayPal, and one-click crypto address copy.
+                with GitHub Sponsors, Buy Me a Coffee, PayPal, and one-click USDT (BSC) address copy.
               </p>
               <div class="cli-list">
                 <div class="cli-row">
                   <code>bunx shadcn@latest add https://ui.goker.dev/r/coss/donateme.json</code>
-                  <button
-                    type="button"
-                    class="pill-btn"
-                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/coss/donateme.json"
-                  >
-                    Copy
-                  </button>
+                  <button type="button" class="pill-btn" data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/coss/donateme.json">Copy</button>
                 </div>
                 <div class="cli-row">
                   <code>bunx shadcn@latest add https://ui.goker.dev/r/shadcn/donateme.json</code>
-                  <button
-                    type="button"
-                    class="pill-btn"
-                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/shadcn/donateme.json"
-                  >
-                    Copy
-                  </button>
+                  <button type="button" class="pill-btn" data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/shadcn/donateme.json">Copy</button>
                 </div>
               </div>
               <div class="card-actions">
                 <a class="pill-btn is-primary" href="https://gokerdev.github.io/donateme/" target="_blank" rel="noreferrer">Open Demo</a>
                 <a class="pill-btn" href="https://github.com/gokerDEV/donateme" target="_blank" rel="noreferrer">GitHub (live)</a>
                 <a class="pill-btn" href="https://github.com/gokerDEV/donateme/tree/legacy-2014" target="_blank" rel="noreferrer">2014 (dead)</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Standalone Backend / CLI Resurrection -->
+        <section>
+          <div class="section-head">
+            <h2>Standalone Tools &amp; Services</h2>
+            <p class="section-sub">Revived outside npm/JSR as zero-dependency static binaries &amp; drop-in libraries.</p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <div class="card-top">
+                <h3 class="card-title">geticon</h3>
+                <span class="status-pill is-live">live · Go + PHP 8 · 2012 -&gt; 2026</span>
+              </div>
+              <div class="cli-box">
+                <code>$ go install github.com/gokerDEV/geticon/cmd/geticon@latest
+$ geticon fetch github.com -o github.png
+$ geticon serve --addr :8080  # Self-hosted replacement for geticon.org</code>
+              </div>
+              <p class="card-desc">
+                Resurrected from 2012's PHP 5 / ImageMagick <code>geticon.org</code> service. Zero-dependency Go
+                library, static CLI (~6 MB), self-hostable SSRF-safe HTTP server, pure-Go ICO-to-PNG decoder, Docker
+                container, and modern PHP 8.2+ single-file class.
+              </p>
+              <div class="card-actions">
+                <a class="pill-btn is-primary" href="https://github.com/gokerDEV/geticon" target="_blank" rel="noreferrer">GitHub (live)</a>
+                <a class="pill-btn" href="https://github.com/gokerDEV/geticon/tree/legacy-2012" target="_blank" rel="noreferrer">2012 (dead)</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- The Graveyard: Rest in Peace -->
+        <section id="graveyard">
+          <div class="section-head">
+            <h2>The Graveyard · Rest in Peace</h2>
+            <p class="section-sub">
+              Not every relic deserves necromancy. These three 2011–2013 jQuery plugins were respectfully buried in
+              history because modern browsers and UI libraries already solved them far better.
+            </p>
+          </div>
+          <div class="graveyard-grid">
+            <article class="tombstone">
+              <div class="tomb-top">
+                <h3 class="tomb-title"><span class="tomb-cross">†</span> contextmenu</h3>
+                <span class="status-pill">R.I.P. · 2011–2013</span>
+              </div>
+              <p class="tomb-epitaph">
+                "We tried to wake it up, then remembered every modern UI library already ships an accessible,
+                collision-aware context menu."
+              </p>
+              <span class="tomb-alt-label">Use instead</span>
+              <div class="card-actions">
+                <a class="pill-btn" href="https://coss.com/ui/docs/components/menu" target="_blank" rel="noreferrer">coss ui</a>
+                <a class="pill-btn" href="https://ui.shadcn.com/docs/components/context-menu" target="_blank" rel="noreferrer">shadcn/ui</a>
+                <a class="pill-btn" href="https://react-spectrum.adobe.com/s2/Menu.html" target="_blank" rel="noreferrer">Spectrum 2</a>
+                <a class="pill-btn" href="https://github.com/gokerDEV/contextmenu" target="_blank" rel="noreferrer">Tombstone</a>
+              </div>
+            </article>
+
+            <article class="tombstone">
+              <div class="tomb-top">
+                <h3 class="tomb-title"><span class="tomb-cross">†</span> carousel</h3>
+                <span class="status-pill">R.I.P. · 2011–2013</span>
+              </div>
+              <p class="tomb-epitaph">
+                "Laid to rest so nobody has to debug jQuery <code>animate({ left })</code> ever again. CSS Scroll Snap
+                and Embla won."
+              </p>
+              <span class="tomb-alt-label">Use instead</span>
+              <div class="card-actions">
+                <a class="pill-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap" target="_blank" rel="noreferrer">CSS Scroll Snap</a>
+                <a class="pill-btn" href="https://ui.shadcn.com/docs/components/carousel" target="_blank" rel="noreferrer">shadcn/ui</a>
+                <a class="pill-btn" href="https://www.embla-carousel.com/" target="_blank" rel="noreferrer">Embla</a>
+                <a class="pill-btn" href="https://github.com/gokerDEV/carousel" target="_blank" rel="noreferrer">Tombstone</a>
+              </div>
+            </article>
+
+            <article class="tombstone">
+              <div class="tomb-top">
+                <h3 class="tomb-title"><span class="tomb-cross">†</span> slidezone</h3>
+                <span class="status-pill">R.I.P. · 2011</span>
+              </div>
+              <p class="tomb-epitaph">
+                "Buried peacefully next to <code>carousel</code>. Served its 2011 sprite-arrow duty with honor."
+              </p>
+              <span class="tomb-alt-label">Use instead</span>
+              <div class="card-actions">
+                <a class="pill-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap" target="_blank" rel="noreferrer">CSS Scroll Snap</a>
+                <a class="pill-btn" href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API" target="_blank" rel="noreferrer">View Transitions</a>
+                <a class="pill-btn" href="https://www.embla-carousel.com/" target="_blank" rel="noreferrer">Embla</a>
+                <a class="pill-btn" href="https://github.com/gokerDEV/slidezone" target="_blank" rel="noreferrer">Tombstone</a>
               </div>
             </article>
           </div>

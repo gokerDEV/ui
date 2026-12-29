@@ -107,6 +107,27 @@
       "title": "flipclock (React Spectrum 2)",
       "description": "Accessible mechanical split-flap clock, countdown, and stopwatch for Adobe React Spectrum 2 (@react-spectrum/s2) with Button variant=\"premium\".",
       "url": "https://ui.goker.dev/r/spectrum/flipclock.json"
+    },
+    {
+      "name": "coss/blackboard",
+      "type": "registry:component",
+      "title": "blackboard (coss ui)",
+      "description": "Real-time collaborative meeting whiteboard with linear operation log, live cursors, and replay scrubber styled for coss ui (Base UI + Tailwind CSS).",
+      "url": "https://ui.goker.dev/r/coss/blackboard.json"
+    },
+    {
+      "name": "shadcn/blackboard",
+      "type": "registry:component",
+      "title": "blackboard (shadcn/ui)",
+      "description": "Real-time collaborative meeting whiteboard with linear operation log, live cursors, and replay scrubber styled for shadcn/ui (Base UI + Tailwind CSS).",
+      "url": "https://ui.goker.dev/r/shadcn/blackboard.json"
+    },
+    {
+      "name": "spectrum/blackboard",
+      "type": "registry:component",
+      "title": "blackboard (React Spectrum 2)",
+      "description": "Real-time collaborative meeting whiteboard with linear operation log, live cursors, and replay scrubber built with Adobe React Spectrum 2 (@react-spectrum/s2).",
+      "url": "https://ui.goker.dev/r/spectrum/blackboard.json"
     }
   ]
 }
