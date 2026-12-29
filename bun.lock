@@ -1,0 +1,27 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "goker-ui-registry",
+      "dependencies": {
+        "@goker/canvasresize": "^2.0.0",
+        "@goker/flipclock": "^3.0.0",
+        "donateme": "^2.0.1",
+        "droparea": "^2.0.0",
+        "f4player": "^2.0.2",
+      },
+    },
+  },
+  "packages": {
+    "@goker/canvasresize": ["@goker/canvasresize@2.0.0", "", {}, "sha512-b0TKu3wAKlBBvDMSLhqh7EpXaMZnJTxzMu7gSCHUwvGkdfdIWBaxnPSaBCHv8huvyt5p+LCr1XHfsNr5rlPE6g=="],
+
+    "@goker/flipclock": ["@goker/flipclock@3.0.0", "", {}, "sha512-hjfNectcZQ5CId2KWU9sYGF+/s26bM2sHctZgInEYd2XKH4DrpnQpRmg/Hd8bxdGFuWs0XkCwDAdZYYmGW946Q=="],
+
+    "donateme": ["donateme@2.0.1", "", {}, "sha512-k2n/9giXqQ3zXiKFQExDrmGKaGuCKw9yxBVPa0HSbla4ED7xncundsZS5pPFkJyxNdU/u2cxm8MwLDZop8OAyA=="],
+
+    "droparea": ["droparea@2.0.0", "", {}, "sha512-dS4uITmTsWPSzChPSCGnHk8nrkJjJ3UNpv7ml40DqHIgcdow/KkJsuIFRXk2iKVniGgjy71ToezBhXWZy/BCXg=="],
+
+    "f4player": ["f4player@2.0.2", "", {}, "sha512-OIuT20aIWt0c4GwX2IhUsGm9q/0/pcAtYLjuuOCNKyHS6WC2Ya2xtElFJ7VdizmjLNpRGeMeH820ubkd73+kiQ=="],
+  }
+}

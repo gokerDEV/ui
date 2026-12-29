@@ -34,28 +34,38 @@
       <main class="frame-inner has-dots page">
         <section class="intro">
           <div class="eyebrow">
-            <span class="tag">Static UI Registry</span>
+            <span class="tag">Static UI Registry · 5/5 Live</span>
             <span>Native · coss ui · shadcn/ui · React Spectrum 2</span>
           </div>
           <h1>The Return of the Living Dead</h1>
           <p class="lead">
-            Ten-year-old abandoned open-source projects brought back to life as zero-bloat Web Components and
-            copy-paste React components — hosted under one static registry at <code>ui.goker.dev/r/</code>.
+            Five 10+ year-old abandoned open-source projects brought back to life as zero-dependency Web Components and
+            copy-paste React components — try every live component right below or install from
+            <code>ui.goker.dev/r/</code>.
           </p>
         </section>
 
         <section>
           <h2>Components</h2>
           <div class="cards">
+            <!-- 1. f4Player -->
             <article class="card">
               <div class="card-top">
                 <h3 class="card-title">f4Player</h3>
-                <span class="status-pill is-live">live · 2011 -> 2026</span>
+                <span class="status-pill is-live">live · 2011 -&gt; 2026</span>
+              </div>
+              <div class="card-preview is-media">
+                <f4-player
+                  skin="classic-2011"
+                  crossorigin="anonymous"
+                  src="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4"
+                  poster="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg"
+                ></f4-player>
               </div>
               <p class="card-desc">
                 Resurrected from a 2011 Flash (AS3) FLV player. Zero-dependency <code>&lt;f4-player&gt;</code> Web
-                Component + copy-paste components with <code>classic-2011</code>, <code>modern</code>, and
-                <code>minimal</code> themes.
+                Component with <code>classic-2011</code>, <code>modern</code>, and <code>minimal</code> themes plus HLS
+                &amp; FLV adapters.
               </p>
               <div class="cli-list">
                 <div class="cli-row">
@@ -86,55 +96,179 @@
               </div>
             </article>
 
-            <article class="card is-upcoming">
+            <!-- 2. canvasResize -->
+            <article class="card">
               <div class="card-top">
                 <h3 class="card-title">canvasResize</h3>
-                <span class="status-pill">next · 2012</span>
+                <span class="status-pill is-live">live · 2012 -&gt; 2026</span>
+              </div>
+              <div class="card-preview">
+                <canvas-resize skin="minimal" width="800" quality="82" format="image/webp"></canvas-resize>
               </div>
               <p class="card-desc">
-                Client-side image resize and compression powered by modern Canvas / OffscreenCanvas APIs.
+                Client-side image resize, crop, rotate, and WebP/JPEG/PNG/AVIF conversion via
+                <code>createImageBitmap</code> &amp; <code>OffscreenCanvas</code> — no jQuery, no <code>exif.js</code>.
               </p>
+              <div class="cli-list">
+                <div class="cli-row">
+                  <code>bunx shadcn@latest add https://ui.goker.dev/r/coss/canvas-resize.json</code>
+                  <button
+                    type="button"
+                    class="pill-btn"
+                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/coss/canvas-resize.json"
+                  >
+                    Copy
+                  </button>
+                </div>
+                <div class="cli-row">
+                  <code>bunx shadcn@latest add https://ui.goker.dev/r/shadcn/canvas-resize.json</code>
+                  <button
+                    type="button"
+                    class="pill-btn"
+                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/shadcn/canvas-resize.json"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
               <div class="card-actions">
-                <a class="pill-btn" href="https://github.com/gokerDEV/canvasResize" target="_blank" rel="noreferrer">Legacy Repo</a>
+                <a class="pill-btn is-primary" href="https://gokerdev.github.io/canvasResize/" target="_blank" rel="noreferrer">Open Demo</a>
+                <a class="pill-btn" href="https://github.com/gokerDEV/canvasResize" target="_blank" rel="noreferrer">GitHub (live)</a>
+                <a class="pill-btn" href="https://github.com/gokerDEV/canvasResize/tree/legacy-2012" target="_blank" rel="noreferrer">2012 (dead)</a>
               </div>
             </article>
 
-            <article class="card is-upcoming">
+            <!-- 3. droparea -->
+            <article class="card">
               <div class="card-top">
                 <h3 class="card-title">droparea</h3>
-                <span class="status-pill">next · 2011</span>
+                <span class="status-pill is-live">live · 2011 -&gt; 2026</span>
+              </div>
+              <div class="card-preview">
+                <drop-area skin="minimal" accept="image/*" max-size="5242880" max-files="4" multiple></drop-area>
               </div>
               <p class="card-desc">
-                Accessible drag-and-drop image &amp; file upload zone without jQuery.
+                Accessible drag-and-drop file &amp; image upload zone (<code>&lt;drop-area&gt;</code>) with clipboard
+                paste, webpage image drops, multi-instance isolation, and CSRF-aware XHR progress.
               </p>
+              <div class="cli-list">
+                <div class="cli-row">
+                  <code>bunx shadcn@latest add https://ui.goker.dev/r/coss/droparea.json</code>
+                  <button
+                    type="button"
+                    class="pill-btn"
+                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/coss/droparea.json"
+                  >
+                    Copy
+                  </button>
+                </div>
+                <div class="cli-row">
+                  <code>bunx shadcn@latest add https://ui.goker.dev/r/shadcn/droparea.json</code>
+                  <button
+                    type="button"
+                    class="pill-btn"
+                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/shadcn/droparea.json"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
               <div class="card-actions">
-                <a class="pill-btn" href="https://github.com/gokerDEV/droparea" target="_blank" rel="noreferrer">Legacy Repo</a>
+                <a class="pill-btn is-primary" href="https://gokerdev.github.io/droparea/" target="_blank" rel="noreferrer">Open Demo</a>
+                <a class="pill-btn" href="https://github.com/gokerDEV/droparea" target="_blank" rel="noreferrer">GitHub (live)</a>
+                <a class="pill-btn" href="https://github.com/gokerDEV/droparea/tree/legacy-2011" target="_blank" rel="noreferrer">2011 (dead)</a>
               </div>
             </article>
 
-            <article class="card is-upcoming">
-              <div class="card-top">
-                <h3 class="card-title">donateme</h3>
-                <span class="status-pill">next · 2012</span>
-              </div>
-              <p class="card-desc">
-                Minimal multi-provider open-source support and tip widget.
-              </p>
-              <div class="card-actions">
-                <a class="pill-btn" href="https://github.com/gokerDEV/donateme" target="_blank" rel="noreferrer">Legacy Repo</a>
-              </div>
-            </article>
-
-            <article class="card is-upcoming">
+            <!-- 4. flipclock -->
+            <article class="card">
               <div class="card-top">
                 <h3 class="card-title">flipclock</h3>
-                <span class="status-pill">next · 2012</span>
+                <span class="status-pill is-live">live · 2012 -&gt; 2026</span>
+              </div>
+              <div class="card-preview">
+                <flip-clock mode="clock" skin="minimal"></flip-clock>
               </div>
               <p class="card-desc">
-                Accessible mechanical split-flap clock and countdown component.
+                Accessible 3D mechanical split-flap clock, countdown, and stopwatch (<code>&lt;flip-clock&gt;</code>)
+                with Safari-safe date parsing, drift-free timing, and synthesized Web Audio click.
               </p>
+              <div class="cli-list">
+                <div class="cli-row">
+                  <code>bunx shadcn@latest add https://ui.goker.dev/r/coss/flipclock.json</code>
+                  <button
+                    type="button"
+                    class="pill-btn"
+                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/coss/flipclock.json"
+                  >
+                    Copy
+                  </button>
+                </div>
+                <div class="cli-row">
+                  <code>bunx shadcn@latest add https://ui.goker.dev/r/shadcn/flipclock.json</code>
+                  <button
+                    type="button"
+                    class="pill-btn"
+                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/shadcn/flipclock.json"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
               <div class="card-actions">
-                <a class="pill-btn" href="https://github.com/gokerDEV/flipclock" target="_blank" rel="noreferrer">Legacy Repo</a>
+                <a class="pill-btn is-primary" href="https://gokerdev.github.io/flipclock/" target="_blank" rel="noreferrer">Open Demo</a>
+                <a class="pill-btn" href="https://github.com/gokerDEV/flipclock" target="_blank" rel="noreferrer">GitHub (live)</a>
+                <a class="pill-btn" href="https://github.com/gokerDEV/flipclock/tree/legacy-2012" target="_blank" rel="noreferrer">2012 (dead)</a>
+              </div>
+            </article>
+
+            <!-- 5. donateme -->
+            <article class="card">
+              <div class="card-top">
+                <h3 class="card-title">donateme</h3>
+                <span class="status-pill is-live">live · 2014 -&gt; 2026</span>
+              </div>
+              <div class="card-preview">
+                <donate-me
+                  skin="minimal"
+                  title="Support goker"
+                  github="gokerDEV"
+                  buymeacoffee="goker"
+                  paypal="goker"
+                  crypto="0x393fe2b31404b59644e263bbec93b4126dae4782"
+                  crypto-label="USDT (BSC)"
+                ></donate-me>
+              </div>
+              <p class="card-desc">
+                Multi-provider open-source support, tipping, and fundraising goal widget (<code>&lt;donate-me&gt;</code>)
+                with GitHub Sponsors, Buy Me a Coffee, PayPal, and one-click crypto address copy.
+              </p>
+              <div class="cli-list">
+                <div class="cli-row">
+                  <code>bunx shadcn@latest add https://ui.goker.dev/r/coss/donateme.json</code>
+                  <button
+                    type="button"
+                    class="pill-btn"
+                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/coss/donateme.json"
+                  >
+                    Copy
+                  </button>
+                </div>
+                <div class="cli-row">
+                  <code>bunx shadcn@latest add https://ui.goker.dev/r/shadcn/donateme.json</code>
+                  <button
+                    type="button"
+                    class="pill-btn"
+                    data-copy-text="bunx shadcn@latest add https://ui.goker.dev/r/shadcn/donateme.json"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+              <div class="card-actions">
+                <a class="pill-btn is-primary" href="https://gokerdev.github.io/donateme/" target="_blank" rel="noreferrer">Open Demo</a>
+                <a class="pill-btn" href="https://github.com/gokerDEV/donateme" target="_blank" rel="noreferrer">GitHub (live)</a>
+                <a class="pill-btn" href="https://github.com/gokerDEV/donateme/tree/legacy-2014" target="_blank" rel="noreferrer">2014 (dead)</a>
               </div>
             </article>
           </div>

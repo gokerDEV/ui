@@ -7,6 +7,13 @@
   "license": "MIT",
   "author": "goker <https://github.com/gokerDEV>",
   "homepage": "https://ui.goker.dev",
+  "dependencies": {
+    "@goker/canvasresize": "^2.0.0",
+    "@goker/flipclock": "^3.0.0",
+    "donateme": "^2.0.1",
+    "droparea": "^2.0.0",
+    "f4player": "^2.0.2"
+  },
   "scripts": {
     "dev": "bun scripts/sync.ts && bun scripts/dev.ts",
     "sync": "bun scripts/sync.ts",

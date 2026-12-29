@@ -276,8 +276,8 @@ h2 {
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  gap: 20px;
 }
 
 .card {
@@ -288,6 +288,80 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.card-preview {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  padding: 16px;
+  min-block-size: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.card-preview.is-media {
+  padding: 0;
+  min-block-size: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.card-preview.is-media f4-player {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.card-preview canvas-resize,
+.card-preview drop-area,
+.card-preview donate-me {
+  width: 100%;
+}
+
+/* Sync embedded Web Components with ui.goker.dev light/dark tokens */
+flip-clock[skin='minimal'],
+flip-clock[skin='modern'] {
+  --fc-card-bg: var(--surface);
+  --fc-card-bg-bottom: var(--bg);
+  --fc-card-fg: var(--text);
+  --fc-card-border: var(--border);
+  --fc-hinge: var(--border-strong);
+  --fc-label: var(--muted);
+  --fc-sep: var(--muted);
+}
+
+donate-me {
+  --dm-bg: var(--surface);
+  --dm-surface: var(--bg);
+  --dm-border: var(--border);
+  --dm-fg: var(--text);
+  --dm-muted: var(--muted);
+  --dm-primary: var(--active-bg);
+  --dm-primary-fg: var(--active-fg);
+  --dm-track: var(--border);
+}
+
+canvas-resize {
+  --cr-bg: var(--surface);
+  --cr-surface: var(--bg);
+  --cr-border: var(--border);
+  --cr-fg: var(--text);
+  --cr-muted: var(--muted);
+  --cr-primary: var(--active-bg);
+  --cr-primary-fg: var(--active-fg);
+}
+
+drop-area {
+  --da-bg: var(--surface);
+  --da-surface: var(--bg);
+  --da-border: var(--border);
+  --da-border-active: var(--active-bg);
+  --da-fg: var(--text);
+  --da-muted: var(--muted);
+  --da-primary: var(--active-bg);
+  --da-primary-fg: var(--active-fg);
 }
 
 .card.is-upcoming {
