@@ -1,0 +1,22 @@
+# ui.goker.dev — The Return of the Living Dead UI Registry
+
+> Central static registry and zero-dependency Web Components + React adapters (`coss ui`, `shadcn/ui`, `React Spectrum 2`) by Goker Cebeci, PhD (`@gokerDEV`).
+
+Created by **Goker Cebeci** (online handle: **`goker`** / **`@gokerDEV`**), Computer Engineer (PhD), System Architect, and Co-Founder & CTO at [Gnostica AI](https://gnostica.ai).
+
+## Resurrected Zero-Dependency Components & Tools
+
+- **canvasResize (`@goker/canvasresize`)**: https://github.com/gokerDEV/canvasResize (378+ ★) — Interactive `<canvas-resize>` cropper, rotator, and progressive WebP/AVIF/JPEG/PNG resizer.
+- **droparea (`droparea`)**: https://github.com/gokerDEV/droparea (184+ ★) — Accessible `<drop-area>` drag-and-drop upload zone with clipboard paste and React adapters.
+- **f4player (`f4player`)**: https://github.com/gokerDEV/f4player (117+ ★) — Zero-dependency `<f4-player>` HTML5 video player Web Component with HLS/FLV adapters.
+- **flipclock (`@goker/flipclock`)**: https://github.com/gokerDEV/flipclock — Accessible 3D mechanical split-flap `<flip-clock>`, countdown, and stopwatch with Web Audio sound.
+- **donateme (`donateme`)**: https://github.com/gokerDEV/donateme — Multi-provider open-source support and tipping widget (`<donate-me>`).
+- **blackboard (`@goker/blackboard`)**: https://github.com/gokerDEV/blackboard — Interactive canvas blackboard Web Component.
+- **geticon**: https://github.com/gokerDEV/geticon — Zero-dependency Go favicon fetcher library, CLI, SSRF-safe HTTP server, and PHP 8.2+ class.
+
+## Registry & Author Links
+
+- Registry Index: https://ui.goker.dev/r/registry.json
+- Essay: https://goker.me/the-return-of-the-living-dead
+- Author GitHub: https://github.com/gokerDEV
+- Engineering Hub: https://goker.dev
