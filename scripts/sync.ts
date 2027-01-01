@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 interface ProjectConfig {
   id: string;
   repo: string;
+  repoOwner?: string;
   branch: string;
   title: string;
   year: number;
@@ -36,12 +37,13 @@ const catalogItems: Array<{
 
 for (const project of manifest.projects) {
   if (project.status !== 'live') continue;
+  const owner = project.repoOwner ?? 'gokerDEV';
 
   for (const eco of project.ecosystems) {
     mkdirSync(`r/${eco}`, { recursive: true });
     const targetPath = `r/${eco}/${project.id}.json`;
     const localSource = resolve('..', project.repo, 'r', eco, `${project.id}.json`);
-    const remoteUrl = `https://raw.githubusercontent.com/gokerDEV/${project.repo}/${project.branch}/r/${eco}/${project.id}.json`;
+    const remoteUrl = `https://raw.githubusercontent.com/${owner}/${project.repo}/${project.branch}/r/${eco}/${project.id}.json`;
 
     let rawJson: string | null = null;
 
@@ -71,8 +73,9 @@ for (const project of manifest.projects) {
       title?: string;
       description?: string;
     };
+    const formatted = `${JSON.stringify(parsed, null, 2)}\n`;
 
-    await Bun.write(targetPath, JSON.stringify(parsed, null, 2) + '\n');
+    await Bun.write(targetPath, formatted);
 
     catalogItems.push({
       name: `${eco}/${project.id}`,
@@ -81,15 +84,28 @@ for (const project of manifest.projects) {
       description: parsed.description ?? project.description,
       url: `${manifest.registryBase}/r/${eco}/${project.id}.json`,
     });
+
+    // Also emit flat root alias `r/{id}.json` from shadcn so `@goker/{id}` resolves cleanly
+    if (eco === 'shadcn') {
+      const flatPath = `r/${project.id}.json`;
+      await Bun.write(flatPath, formatted);
+      catalogItems.push({
+        name: project.id,
+        type: parsed.type ?? 'registry:component',
+        title: parsed.title ?? project.title,
+        description: parsed.description ?? project.description,
+        url: `${manifest.registryBase}/r/${project.id}.json`,
+      });
+    }
   }
 }
 
 const rootRegistry = {
   $schema: 'https://ui.shadcn.com/schema/registry.json',
-  name: 'goker-ui',
+  name: 'goker',
   homepage: manifest.registryBase,
   items: catalogItems,
 };
 
-await Bun.write('r/registry.json', JSON.stringify(rootRegistry, null, 2) + '\n');
+await Bun.write('r/registry.json', `${JSON.stringify(rootRegistry, null, 2)}\n`);
 console.log(`\nSynced ${catalogItems.length} registry items into r/registry.json.`);

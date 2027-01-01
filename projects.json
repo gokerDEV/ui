@@ -84,6 +84,20 @@
       "repoUrl": "https://github.com/gokerDEV/blackboard",
       "legacyUrl": "https://github.com/gokerDEV/blackboard/tree/legacy-2013",
       "ecosystems": ["coss", "shadcn", "spectrum"]
+    },
+    {
+      "id": "version",
+      "repo": "trustthe.dev",
+      "repoOwner": "goker-dev",
+      "branch": "main",
+      "title": "Trust Version",
+      "year": 2025,
+      "legacy": "trustthe.dev",
+      "status": "live",
+      "description": "Zero-dependency <trust-version> Web Component and copy-paste React adapters (shadcn/ui, coss ui, React Spectrum 2) backed by trust.txt for transparent developer & organization signatures.",
+      "demoUrl": "https://trustthe.dev",
+      "repoUrl": "https://github.com/goker-dev/trustthe.dev",
+      "ecosystems": ["coss", "shadcn", "spectrum"]
     }
   ]
 }
