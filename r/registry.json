@@ -172,32 +172,32 @@
       "url": "https://ui.goker.dev/r/spectrum/blackboard.json"
     },
     {
-      "name": "coss/version",
+      "name": "coss/dev-version",
       "type": "registry:component",
-      "title": "Trust Version (coss ui)",
-      "description": "Zero-dependency transparent build, developer, organization, and dev.txt signature badge/card styled for coss ui (Tailwind CSS).",
-      "url": "https://ui.goker.dev/r/coss/version.json"
+      "title": "Dev Version (coss ui)",
+      "description": "Zero-dependency transparent build, developer, organization, and dev.txt provenance badge/card styled for coss ui (Tailwind CSS).",
+      "url": "https://ui.goker.dev/r/coss/dev-version.json"
     },
     {
-      "name": "shadcn/version",
+      "name": "shadcn/dev-version",
       "type": "registry:component",
-      "title": "Trust Version (shadcn/ui)",
-      "description": "Transparent build, developer, organization, and dev.txt signature badge/card for shadcn/ui. Supports dev.txt auto-fetch, multiple developers, and one-click validation on trustthe.dev.",
-      "url": "https://ui.goker.dev/r/shadcn/version.json"
+      "title": "Dev Version (shadcn/ui)",
+      "description": "Transparent build, developer, organization, and dev.txt provenance badge/card for shadcn/ui. Supports dev.txt auto-fetch, multiple developers, and one-click verification on trustthe.dev.",
+      "url": "https://ui.goker.dev/r/shadcn/dev-version.json"
     },
     {
-      "name": "version",
+      "name": "dev-version",
       "type": "registry:component",
-      "title": "Trust Version (shadcn/ui)",
-      "description": "Transparent build, developer, organization, and dev.txt signature badge/card for shadcn/ui. Supports dev.txt auto-fetch, multiple developers, and one-click validation on trustthe.dev.",
-      "url": "https://ui.goker.dev/r/version.json"
+      "title": "Dev Version (shadcn/ui)",
+      "description": "Transparent build, developer, organization, and dev.txt provenance badge/card for shadcn/ui. Supports dev.txt auto-fetch, multiple developers, and one-click verification on trustthe.dev.",
+      "url": "https://ui.goker.dev/r/dev-version.json"
     },
     {
-      "name": "spectrum/version",
+      "name": "spectrum/dev-version",
       "type": "registry:component",
-      "title": "Trust Version (React Spectrum 2)",
-      "description": "Transparent build, developer, organization, and dev.txt signature badge/popover built with Adobe React Spectrum 2 (@react-spectrum/s2).",
-      "url": "https://ui.goker.dev/r/spectrum/version.json"
+      "title": "Dev Version (React Spectrum 2)",
+      "description": "Transparent build, developer, organization, and dev.txt provenance badge/popover built with Adobe React Spectrum 2 (@react-spectrum/s2).",
+      "url": "https://ui.goker.dev/r/spectrum/dev-version.json"
     },
     {
       "name": "shadcn/re-input-group",

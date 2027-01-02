@@ -1,7 +1,7 @@
 /**
- * <trust-version> — Zero-dependency Web Component for Trust the Dev (https://trustthe.dev)
- * Reads /trust.txt (or /.well-known/trust.txt) automatically or renders from HTML attributes.
- * Supports single/multiple developers, organizations, repository/commit metadata, and one-click validation.
+ * <dev-version> — Zero-dependency Web Component for Trust the Dev (https://trustthe.dev)
+ * Reads /dev.txt (or /.well-known/dev.txt) automatically or renders from HTML attributes.
+ * Supports single/multiple developers, organizations, repository/commit metadata, and one-click verification.
  */
 
 const SINGLE_KEYS = {
@@ -29,7 +29,7 @@ const MULTI_KEYS = {
   pkg: 'packages',
 };
 
-export function parseTrustTxt(raw) {
+export function parseDevTxt(raw) {
   const doc = {
     spec: '',
     domain: '',
@@ -93,28 +93,28 @@ function safeHref(url) {
 
 const STYLES = `
 :host {
-  --ttd-bg: #fbf9f2;
-  --ttd-border: #d8d1be;
-  --ttd-ink: #191916;
-  --ttd-muted: #5f5c52;
-  --ttd-pill-bg: #191916;
-  --ttd-pill-ink: #fbf9f2;
-  --ttd-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --dv-bg: #fcfcfc;
+  --dv-border: #e5e5e7;
+  --dv-ink: #111113;
+  --dv-muted: #6e6e77;
+  --dv-pill-bg: #111113;
+  --dv-pill-ink: #fcfcfc;
+  --dv-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  color: var(--ttd-ink);
+  color: var(--dv-ink);
   display: inline-block;
   font-size: 12px;
   line-height: 1.45;
 }
 @media (prefers-color-scheme: dark) {
   :host {
-    --ttd-bg: #16181c;
-    --ttd-border: #2c3138;
-    --ttd-ink: #f4f0e4;
-    --ttd-muted: #a9a599;
-    --ttd-pill-bg: #f4f0e4;
-    --ttd-pill-ink: #111315;
-    --ttd-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --dv-bg: #171719;
+    --dv-border: #252529;
+    --dv-ink: #f4f4f5;
+    --dv-muted: #9b9ba4;
+    --dv-pill-bg: #f4f4f5;
+    --dv-pill-ink: #121213;
+    --dv-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
 }
 :host([mode="floating"]) {
@@ -142,26 +142,26 @@ summary {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 8px;
+  padding: 3px 9px;
   font-size: 11px;
   letter-spacing: 0.03em;
-  background: var(--ttd-bg);
-  color: var(--ttd-ink);
-  border: 1px solid var(--ttd-border);
+  background: var(--dv-bg);
+  color: var(--dv-ink);
+  border: 1px solid var(--dv-border);
   border-bottom: 0;
-  border-radius: 6px 6px 0 0;
+  border-radius: 8px 8px 0 0;
   user-select: none;
 }
 summary::-webkit-details-marker { display: none; }
 .card {
   box-sizing: border-box;
   width: min(92vw, 356px);
-  background: var(--ttd-bg);
-  color: var(--ttd-ink);
-  border: 1px solid var(--ttd-border);
-  border-radius: 10px;
-  padding: 12px 14px;
-  box-shadow: var(--ttd-shadow);
+  background: var(--dv-bg);
+  color: var(--dv-ink);
+  border: 1px solid var(--dv-border);
+  border-radius: 14px;
+  padding: 13px 15px;
+  box-shadow: var(--dv-shadow);
 }
 :host([mode="floating"]) .card {
   position: absolute;
@@ -183,9 +183,9 @@ summary::-webkit-details-marker { display: none; }
   gap: 8px;
   font-size: 11px;
   text-transform: uppercase;
-  color: var(--ttd-muted);
+  color: var(--dv-muted);
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--ttd-border);
+  border-bottom: 1px solid var(--dv-border);
 }
 .links { display: inline-flex; gap: 6px; align-items: center; }
 .section { margin-top: 9px; }
@@ -193,7 +193,7 @@ summary::-webkit-details-marker { display: none; }
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ttd-muted);
+  color: var(--dv-muted);
   margin-bottom: 3px;
 }
 .row {
@@ -205,7 +205,7 @@ summary::-webkit-details-marker { display: none; }
 .k {
   width: 54px;
   flex-shrink: 0;
-  color: var(--ttd-muted);
+  color: var(--dv-muted);
 }
 .v {
   min-width: 0;
@@ -217,14 +217,14 @@ summary::-webkit-details-marker { display: none; }
   gap: 2px 8px;
 }
 a {
-  color: var(--ttd-ink);
+  color: var(--dv-ink);
   text-decoration: none;
 }
 a:hover { text-decoration: underline; }
 .foot {
   margin-top: 10px;
   padding-top: 8px;
-  border-top: 1px solid var(--ttd-border);
+  border-top: 1px solid var(--dv-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -233,16 +233,16 @@ a:hover { text-decoration: underline; }
   text-transform: uppercase;
 }
 .cta {
-  background: var(--ttd-pill-bg);
-  color: var(--ttd-pill-ink);
-  padding: 2px 7px;
-  border-radius: 5px;
+  background: var(--dv-pill-bg);
+  color: var(--dv-pill-ink);
+  padding: 2px 9px;
+  border-radius: 9999px;
   font-weight: 600;
 }
 .cta:hover { text-decoration: none; opacity: 0.9; }
 `;
 
-export class TrustVersionElement extends HTMLElement {
+export class DevVersionElement extends HTMLElement {
   static get observedAttributes() {
     return [
       'src',
@@ -258,6 +258,7 @@ export class TrustVersionElement extends HTMLElement {
       'stack',
       'humans',
       'llms',
+      'dev-url',
       'trust-url',
       'open',
     ];
@@ -293,7 +294,7 @@ export class TrustVersionElement extends HTMLElement {
       const res = await fetch(src, { headers: { Accept: 'text/plain' } });
       if (!res.ok) return;
       const text = await res.text();
-      this._remote = parseTrustTxt(text);
+      this._remote = parseDevTxt(text);
       this.render();
     } catch {
       // Fall back silently to attributes
@@ -318,7 +319,11 @@ export class TrustVersionElement extends HTMLElement {
       branch: this.getAttribute('branch') || r.branch || '',
       stack: this.getAttribute('stack') || r.stack || '',
       humans: this.getAttribute('humans') || r.humans || '',
-      trustUrl: this.getAttribute('trust-url') || this.getAttribute('src') || '/trust.txt',
+      devUrl:
+        this.getAttribute('dev-url') ||
+        this.getAttribute('trust-url') ||
+        this.getAttribute('src') ||
+        '/dev.txt',
     };
   }
 
@@ -330,7 +335,7 @@ export class TrustVersionElement extends HTMLElement {
     const cleanVer = String(d.version).replace(/^v/i, '');
     const repoHref = safeHref(d.repository);
     const orgHref = safeHref(d.organization);
-    const trustHref = safeHref(d.trustUrl);
+    const devHref = safeHref(d.devUrl);
     const humansHref = safeHref(d.humans);
     const validateHref = d.domain
       ? `https://trustthe.dev/?domain=${encodeURIComponent(d.domain)}`
@@ -347,12 +352,12 @@ export class TrustVersionElement extends HTMLElement {
       .join('');
 
     const cardHtml = `
-      <div class="card" role="region" aria-label="Version and trust metadata">
+      <div class="card" role="region" aria-label="Developer build and provenance metadata">
         <div class="head">
           <span>${d.project ? `${escapeHtml(d.project)} · ` : ''}v${escapeHtml(cleanVer)}</span>
           <span class="links">
-            ${trustHref ? `<a href="${escapeHtml(trustHref)}" target="_blank" rel="noopener noreferrer">trust.txt</a>` : ''}
-            ${trustHref && humansHref ? '<span aria-hidden="true">·</span>' : ''}
+            ${devHref ? `<a href="${escapeHtml(devHref)}" target="_blank" rel="noopener noreferrer">dev.txt</a>` : ''}
+            ${devHref && humansHref ? '<span aria-hidden="true">·</span>' : ''}
             ${humansHref ? `<a href="${escapeHtml(humansHref)}" target="_blank" rel="noopener noreferrer">humans.txt</a>` : ''}
           </span>
         </div>
@@ -390,14 +395,14 @@ export class TrustVersionElement extends HTMLElement {
           d.stack
             ? `<div class="section">
                 <div class="section-label">Stack</div>
-                <div class="v" style="color: var(--ttd-muted)">${escapeHtml(d.stack)}</div>
+                <div class="v" style="color: var(--dv-muted)">${escapeHtml(d.stack)}</div>
               </div>`
             : ''
         }
 
         <div class="foot">
           <a href="https://trustthe.dev" target="_blank" rel="noopener noreferrer">✓ trustthe.dev</a>
-          <a class="cta" href="${escapeHtml(validateHref)}" target="_blank" rel="noopener noreferrer">Validate</a>
+          <a class="cta" href="${escapeHtml(validateHref)}" target="_blank" rel="noopener noreferrer">Verify</a>
         </div>
       </div>
     `;
@@ -407,7 +412,7 @@ export class TrustVersionElement extends HTMLElement {
         ? `<div class="wrap">${cardHtml}</div>`
         : `<div class="wrap">
             <details ${isOpen ? 'open' : ''}>
-              <summary aria-label="Toggle version and trust information">
+              <summary aria-label="Toggle developer version and provenance information">
                 <span aria-hidden="true">✓</span>
                 <span>v${escapeHtml(cleanVer)}</span>
               </summary>
@@ -419,6 +424,6 @@ export class TrustVersionElement extends HTMLElement {
   }
 }
 
-if (typeof customElements !== 'undefined' && !customElements.get('trust-version')) {
-  customElements.define('trust-version', TrustVersionElement);
+if (typeof customElements !== 'undefined' && !customElements.get('dev-version')) {
+  customElements.define('dev-version', DevVersionElement);
 }

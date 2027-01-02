@@ -8,7 +8,7 @@
 
 # ui.goker.dev (`@goker`)
 
-Official **`@goker`** `shadcn/ui` community registry and showcase hub — hosting zero-dependency Web Components, **ReForm v2** (`@goker/re-form`), **Trust Version** (`@goker/version`), and **"The Return of the Living Dead"** components for **shadcn/ui**, **Base UI**, **coss ui**, and **React Spectrum 2**.
+Official **`@goker`** `shadcn/ui` community registry and showcase hub — hosting zero-dependency Web Components, **ReForm v2** (`@goker/re-form`), **Dev Version** (`@goker/dev-version`), and **"The Return of the Living Dead"** components for **shadcn/ui**, **Base UI**, **coss ui**, and **React Spectrum 2**.
 
 **[Browse Registry Hub →](https://ui.goker.dev)**
 
@@ -22,7 +22,7 @@ Listed in the official [`shadcn/ui` registry directory](https://github.com/shadc
 # Official @goker shorthand (shadcn/ui & Base UI)
 bunx shadcn@latest add @goker/re-form
 bunx shadcn@latest add @goker/re-form-all
-bunx shadcn@latest add @goker/version
+bunx shadcn@latest add @goker/dev-version
 bunx shadcn@latest add @goker/f4-player
 bunx shadcn@latest add @goker/canvas-resize
 bunx shadcn@latest add @goker/droparea
@@ -32,8 +32,8 @@ bunx shadcn@latest add @goker/blackboard
 
 # Direct URLs (coss ui & React Spectrum 2 adapters)
 bunx shadcn@latest add https://ui.goker.dev/r/coss/re-form.json
-bunx shadcn@latest add https://ui.goker.dev/r/coss/version.json
-bunx shadcn@latest add https://ui.goker.dev/r/spectrum/version.json
+bunx shadcn@latest add https://ui.goker.dev/r/coss/dev-version.json
+bunx shadcn@latest add https://ui.goker.dev/r/spectrum/dev-version.json
 ```
 
 ## Development (Powered by Bun)
