@@ -12,7 +12,7 @@ Created by **Goker Cebeci** (online handle: **`goker`** / **`@gokerDEV`**), Comp
 - **flipclock (`@goker/flipclock`)**: https://github.com/gokerDEV/flipclock — Accessible 3D mechanical split-flap `<flip-clock>`, countdown, and stopwatch with Web Audio sound.
 - **donateme (`donateme`)**: https://github.com/gokerDEV/donateme — Multi-provider open-source support and tipping widget (`<donate-me>`).
 - **blackboard (`@goker/blackboard`)**: https://github.com/gokerDEV/blackboard — Interactive canvas blackboard Web Component.
-- **Trust Version (`version`)**: https://trustthe.dev — Zero-dependency `<trust-version>` Web Component and copy-paste React adapters (`shadcn/ui`, `coss ui`, `React Spectrum 2`) powered by `trust.txt`.
+- **Trust Version (`version`)**: https://trustthe.dev — Zero-dependency `<trust-version>` Web Component and copy-paste React adapters (`shadcn/ui`, `coss ui`, `React Spectrum 2`) powered by `/.well-known/dev.txt`.
 - **ReForm v2 (`re-form` / `re-form-all`)**: https://ui.goker.dev/re-form/llms.txt — Composable Zod + React Hook Form admin & CRUD primitives (15 fields, canonical Zod server error mapping, Base UI + Radix UI + coss ui compatible, zero `@radix-ui/*` lock-in).
 - **geticon**: https://github.com/gokerDEV/geticon — Zero-dependency Go favicon fetcher library, CLI, SSRF-safe HTTP server, and PHP 8.2+ class.
 
@@ -25,3 +25,8 @@ Created by **Goker Cebeci** (online handle: **`goker`** / **`@gokerDEV`**), Comp
 - Essay: https://goker.me/the-return-of-the-living-dead
 - Author GitHub: https://github.com/gokerDEV
 - Engineering Hub: https://goker.dev
+
+## Provenance & Verification
+
+- Developer & build manifest: https://ui.goker.dev/.well-known/dev.txt
+- Verify domain ↔ GitHub ownership: https://trustthe.dev/api/validate?domain=ui.goker.dev

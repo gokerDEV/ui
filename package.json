@@ -19,8 +19,8 @@
     "sync": "bun packages/re-form/scripts/build-registry.ts && bun scripts/sync.ts",
     "sync:remote": "bun packages/re-form/scripts/build-registry.ts && bun scripts/sync.ts --remote",
     "test": "bun test packages/re-form/tests",
-    "build": "bun packages/re-form/scripts/build-registry.ts && bun scripts/sync.ts && rm -rf dist && bun build index.html --outdir dist --minify && cp CNAME dist/CNAME && cp llms.txt dist/llms.txt && mkdir -p dist/re-form && cp packages/re-form/llms.txt dist/re-form/llms.txt && cp -r r dist/r",
-    "build:ci": "bun packages/re-form/scripts/build-registry.ts && bun scripts/sync.ts --remote && rm -rf dist && bun build index.html --outdir dist --minify && cp CNAME dist/CNAME && cp llms.txt dist/llms.txt && mkdir -p dist/re-form && cp packages/re-form/llms.txt dist/re-form/llms.txt && cp -r r dist/r"
+    "build": "bun packages/re-form/scripts/build-registry.ts && bun scripts/sync.ts && rm -rf dist && bun build index.html --outdir dist --minify && cp CNAME dist/CNAME && cp llms.txt dist/llms.txt && cp dev.txt dist/dev.txt && mkdir -p dist/.well-known dist/re-form && cp dev.txt dist/.well-known/dev.txt && cp packages/re-form/llms.txt dist/re-form/llms.txt && cp -r r dist/r",
+    "build:ci": "bun packages/re-form/scripts/build-registry.ts && bun scripts/sync.ts --remote && rm -rf dist && bun build index.html --outdir dist --minify && cp CNAME dist/CNAME && cp llms.txt dist/llms.txt && cp dev.txt dist/dev.txt && mkdir -p dist/.well-known dist/re-form && cp dev.txt dist/.well-known/dev.txt && cp packages/re-form/llms.txt dist/re-form/llms.txt && cp -r r dist/r"
   },
   "devDependencies": {
     "zod": "^4.6.7"

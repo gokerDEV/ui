@@ -1,0 +1,21 @@
+# dev.txt — https://trustthe.dev
+Spec: dev.txt/1
+
+Domain: ui.goker.dev
+Project: ui.goker.dev (@goker shadcn Registry)
+Organization: https://github.com/kodkafa
+Repository: https://github.com/gokerDEV/ui
+
+Developer: https://github.com/gokerDEV
+
+Version: 1.0.0
+Branch: main
+Stack: Web Components, React, Tailwind CSS 4, TypeScript, Bun
+
+LLMs: https://ui.goker.dev/llms.txt
+Package: npm:@goker/canvasresize
+Package: npm:droparea
+Package: npm:f4player
+Package: npm:@goker/flipclock
+Package: npm:donateme
+Contact: https://goker.dev

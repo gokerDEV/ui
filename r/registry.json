@@ -175,28 +175,28 @@
       "name": "coss/version",
       "type": "registry:component",
       "title": "Trust Version (coss ui)",
-      "description": "Zero-dependency transparent build, developer, organization, and trust.txt signature badge/card styled for coss ui (Tailwind CSS).",
+      "description": "Zero-dependency transparent build, developer, organization, and dev.txt signature badge/card styled for coss ui (Tailwind CSS).",
       "url": "https://ui.goker.dev/r/coss/version.json"
     },
     {
       "name": "shadcn/version",
       "type": "registry:component",
       "title": "Trust Version (shadcn/ui)",
-      "description": "Transparent build, developer, organization, and trust.txt signature badge/card for shadcn/ui. Supports trust.txt auto-fetch, multiple developers, and one-click validation on trustthe.dev.",
+      "description": "Transparent build, developer, organization, and dev.txt signature badge/card for shadcn/ui. Supports dev.txt auto-fetch, multiple developers, and one-click validation on trustthe.dev.",
       "url": "https://ui.goker.dev/r/shadcn/version.json"
     },
     {
       "name": "version",
       "type": "registry:component",
       "title": "Trust Version (shadcn/ui)",
-      "description": "Transparent build, developer, organization, and trust.txt signature badge/card for shadcn/ui. Supports trust.txt auto-fetch, multiple developers, and one-click validation on trustthe.dev.",
+      "description": "Transparent build, developer, organization, and dev.txt signature badge/card for shadcn/ui. Supports dev.txt auto-fetch, multiple developers, and one-click validation on trustthe.dev.",
       "url": "https://ui.goker.dev/r/version.json"
     },
     {
       "name": "spectrum/version",
       "type": "registry:component",
       "title": "Trust Version (React Spectrum 2)",
-      "description": "Transparent build, developer, organization, and trust.txt signature badge/popover built with Adobe React Spectrum 2 (@react-spectrum/s2).",
+      "description": "Transparent build, developer, organization, and dev.txt signature badge/popover built with Adobe React Spectrum 2 (@react-spectrum/s2).",
       "url": "https://ui.goker.dev/r/spectrum/version.json"
     },
     {
