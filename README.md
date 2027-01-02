@@ -3,12 +3,12 @@
 </a>
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-111113.svg)](https://github.com/gokerDEV/ui)
-[![Registry: shadcn CLI](https://img.shields.io/badge/registry-shadcn%20CLI-111113.svg)](https://ui.goker.dev/r/registry.json)
+[![shadcn Registry: @goker](https://img.shields.io/badge/shadcn%20registry-@goker-111113.svg)](https://ui.goker.dev/r/registry.json)
 [![Series: The Return of the Living Dead](https://img.shields.io/badge/series-living%20dead-111113.svg)](https://goker.me/the-return-of-the-living-dead)
 
-# ui.goker.dev
+# ui.goker.dev (`@goker`)
 
-Central static UI registry and showcase hub for **"The Return of the Living Dead"** open-source resurrection series — hosting zero-bloat copy-paste components for **coss ui**, **shadcn/ui**, and **React Spectrum 2**.
+Official **`@goker`** `shadcn/ui` community registry and showcase hub — hosting zero-dependency Web Components, **ReForm v2** (`@goker/re-form`), **Trust Version** (`@goker/version`), and **"The Return of the Living Dead"** components for **shadcn/ui**, **Base UI**, **coss ui**, and **React Spectrum 2**.
 
 **[Browse Registry Hub →](https://ui.goker.dev)**
 
@@ -16,12 +16,24 @@ Central static UI registry and showcase hub for **"The Return of the Living Dead
 
 ## Install Components
 
-```bash
-# f4Player — coss ui (Base UI + Tailwind CSS)
-bunx shadcn@latest add https://ui.goker.dev/r/coss/f4-player.json
+Listed in the official [`shadcn/ui` registry directory](https://github.com/shadcn-ui/ui/pull/13517) as **`@goker`**:
 
-# f4Player — shadcn/ui (Base UI + Tailwind CSS)
-bunx shadcn@latest add https://ui.goker.dev/r/shadcn/f4-player.json
+```bash
+# Official @goker shorthand (shadcn/ui & Base UI)
+bunx shadcn@latest add @goker/re-form
+bunx shadcn@latest add @goker/re-form-all
+bunx shadcn@latest add @goker/version
+bunx shadcn@latest add @goker/f4-player
+bunx shadcn@latest add @goker/canvas-resize
+bunx shadcn@latest add @goker/droparea
+bunx shadcn@latest add @goker/flipclock
+bunx shadcn@latest add @goker/donateme
+bunx shadcn@latest add @goker/blackboard
+
+# Direct URLs (coss ui & React Spectrum 2 adapters)
+bunx shadcn@latest add https://ui.goker.dev/r/coss/re-form.json
+bunx shadcn@latest add https://ui.goker.dev/r/coss/version.json
+bunx shadcn@latest add https://ui.goker.dev/r/spectrum/version.json
 ```
 
 ## Development (Powered by Bun)

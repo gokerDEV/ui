@@ -20,7 +20,7 @@ Created by **Goker Cebeci** (online handle: **`goker`** / **`@gokerDEV`**), Comp
 
 - Registry Index: https://ui.goker.dev/r/registry.json
 - ReForm v2 AI Implementation Guide: https://ui.goker.dev/re-form/llms.txt
-- shadcn Namespace Target: `@goker` (`https://ui.goker.dev/r/{name}.json`)
+- Official shadcn/ui Registry Namespace: `@goker` (`bunx shadcn@latest add @goker/<name>` → `https://ui.goker.dev/r/{name}.json`, merged in `shadcn-ui/ui#13517`)
 - Trust the Dev: https://trustthe.dev
 - Essay: https://goker.me/the-return-of-the-living-dead
 - Author GitHub: https://github.com/gokerDEV

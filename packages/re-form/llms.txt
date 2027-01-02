@@ -12,12 +12,13 @@
 ## 1. Installation
 
 ```bash
-# Core admin suite (ReForm, ReInput, ReTextarea, ReSelect, ReCheckbox, ReSwitch, ReWatch, ReErrorArea, ReSubmit, re-form-error)
-bunx shadcn@latest add https://ui.goker.dev/r/re-form.json
-# (Once @goker directory PR merges: bunx shadcn@latest add @goker/re-form)
+# Core admin suite via official @goker shadcn registry (ReForm, ReInput, ReTextarea, ReSelect, ReCheckbox, ReSwitch, ReWatch, ReErrorArea, ReSubmit, re-form-error)
+bunx shadcn@latest add @goker/re-form
+# Direct URL: bunx shadcn@latest add https://ui.goker.dev/r/re-form.json
 
 # Full 15-field suite (+ RePassword, ReCombobox, ReCheckboxGroup, ReRadioGroup, ReSlider, ReInputOTP, ReInputGroup)
-bunx shadcn@latest add https://ui.goker.dev/r/re-form-all.json
+bunx shadcn@latest add @goker/re-form-all
+# Direct URL: bunx shadcn@latest add https://ui.goker.dev/r/re-form-all.json
 
 # Self-contained coss ui / Base UI Tailwind bundle (zero shadcn ui/* prerequisites)
 bunx shadcn@latest add https://ui.goker.dev/r/coss/re-form.json
