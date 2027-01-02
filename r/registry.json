@@ -198,6 +198,139 @@
       "title": "Trust Version (React Spectrum 2)",
       "description": "Transparent build, developer, organization, and trust.txt signature badge/popover built with Adobe React Spectrum 2 (@react-spectrum/s2).",
       "url": "https://ui.goker.dev/r/spectrum/version.json"
+    },
+    {
+      "name": "shadcn/re-input-group",
+      "type": "registry:ui",
+      "title": "ReInputGroup (ReForm v2)",
+      "description": "Grouped multi-field input container reading React Hook Form errors cleanly without DOM scraping.",
+      "url": "https://ui.goker.dev/r/shadcn/re-input-group.json"
+    },
+    {
+      "name": "re-input-group",
+      "type": "registry:ui",
+      "title": "ReInputGroup (ReForm v2)",
+      "description": "Grouped multi-field input container reading React Hook Form errors cleanly without DOM scraping.",
+      "url": "https://ui.goker.dev/r/re-input-group.json"
+    },
+    {
+      "name": "shadcn/re-form",
+      "type": "registry:component",
+      "title": "ReForm v2 (Core)",
+      "description": "Composable Zod + React Hook Form primitives for rapid, validated admin & CRUD forms. Works with both Base UI and Radix UI themes, zero @radix-ui lock-in, and canonical Zod server error mapping.",
+      "url": "https://ui.goker.dev/r/shadcn/re-form.json"
+    },
+    {
+      "name": "re-form",
+      "type": "registry:component",
+      "title": "ReForm v2 (Core)",
+      "description": "Composable Zod + React Hook Form primitives for rapid, validated admin & CRUD forms. Works with both Base UI and Radix UI themes, zero @radix-ui lock-in, and canonical Zod server error mapping.",
+      "url": "https://ui.goker.dev/r/re-form.json"
+    },
+    {
+      "name": "shadcn/re-radio-group",
+      "type": "registry:ui",
+      "title": "ReRadioGroup (ReForm v2)",
+      "description": "Controlled RadioGroup field for ReForm (async edit safe).",
+      "url": "https://ui.goker.dev/r/shadcn/re-radio-group.json"
+    },
+    {
+      "name": "re-radio-group",
+      "type": "registry:ui",
+      "title": "ReRadioGroup (ReForm v2)",
+      "description": "Controlled RadioGroup field for ReForm (async edit safe).",
+      "url": "https://ui.goker.dev/r/re-radio-group.json"
+    },
+    {
+      "name": "shadcn/re-input-otp",
+      "type": "registry:ui",
+      "title": "ReInputOTP (ReForm v2)",
+      "description": "Pattern-driven OTP input field (e.g. xxx-xxx) for ReForm.",
+      "url": "https://ui.goker.dev/r/shadcn/re-input-otp.json"
+    },
+    {
+      "name": "re-input-otp",
+      "type": "registry:ui",
+      "title": "ReInputOTP (ReForm v2)",
+      "description": "Pattern-driven OTP input field (e.g. xxx-xxx) for ReForm.",
+      "url": "https://ui.goker.dev/r/re-input-otp.json"
+    },
+    {
+      "name": "shadcn/re-combobox",
+      "type": "registry:ui",
+      "title": "ReCombobox (ReForm v2)",
+      "description": "Searchable, clearable Combobox for ReForm compatible with both Base UI and Radix UI Popover.",
+      "url": "https://ui.goker.dev/r/shadcn/re-combobox.json"
+    },
+    {
+      "name": "re-combobox",
+      "type": "registry:ui",
+      "title": "ReCombobox (ReForm v2)",
+      "description": "Searchable, clearable Combobox for ReForm compatible with both Base UI and Radix UI Popover.",
+      "url": "https://ui.goker.dev/r/re-combobox.json"
+    },
+    {
+      "name": "shadcn/re-checkbox-group",
+      "type": "registry:ui",
+      "title": "ReCheckboxGroup (ReForm v2)",
+      "description": "Single-Controller multi-checkbox array field for ReForm.",
+      "url": "https://ui.goker.dev/r/shadcn/re-checkbox-group.json"
+    },
+    {
+      "name": "re-checkbox-group",
+      "type": "registry:ui",
+      "title": "ReCheckboxGroup (ReForm v2)",
+      "description": "Single-Controller multi-checkbox array field for ReForm.",
+      "url": "https://ui.goker.dev/r/re-checkbox-group.json"
+    },
+    {
+      "name": "shadcn/re-password",
+      "type": "registry:ui",
+      "title": "RePassword (ReForm v2)",
+      "description": "Accessible password field with visibility toggle for ReForm.",
+      "url": "https://ui.goker.dev/r/shadcn/re-password.json"
+    },
+    {
+      "name": "re-password",
+      "type": "registry:ui",
+      "title": "RePassword (ReForm v2)",
+      "description": "Accessible password field with visibility toggle for ReForm.",
+      "url": "https://ui.goker.dev/r/re-password.json"
+    },
+    {
+      "name": "shadcn/re-form-all",
+      "type": "registry:component",
+      "title": "ReForm v2 (Full Admin Suite)",
+      "description": "Complete 15-component ReForm v2 suite for admin panels: core fields + RePassword, ReCombobox, ReCheckboxGroup, ReRadioGroup, ReSlider, ReInputOTP, ReInputGroup, and canonical Zod server error mapping.",
+      "url": "https://ui.goker.dev/r/shadcn/re-form-all.json"
+    },
+    {
+      "name": "re-form-all",
+      "type": "registry:component",
+      "title": "ReForm v2 (Full Admin Suite)",
+      "description": "Complete 15-component ReForm v2 suite for admin panels: core fields + RePassword, ReCombobox, ReCheckboxGroup, ReRadioGroup, ReSlider, ReInputOTP, ReInputGroup, and canonical Zod server error mapping.",
+      "url": "https://ui.goker.dev/r/re-form-all.json"
+    },
+    {
+      "name": "shadcn/re-slider",
+      "type": "registry:ui",
+      "title": "ReSlider (ReForm v2)",
+      "description": "Controlled Slider field for ReForm supporting both scalar and range values across Base UI and Radix UI.",
+      "url": "https://ui.goker.dev/r/shadcn/re-slider.json"
+    },
+    {
+      "name": "re-slider",
+      "type": "registry:ui",
+      "title": "ReSlider (ReForm v2)",
+      "description": "Controlled Slider field for ReForm supporting both scalar and range values across Base UI and Radix UI.",
+      "url": "https://ui.goker.dev/r/re-slider.json"
+    },
+    {
+      "name": "coss/re-form",
+      "type": "registry:component",
+      "title": "ReForm v2 (coss ui)",
+      "description": "Self-contained Zod + React Hook Form admin form suite styled with semantic Tailwind CSS tokens for coss ui / Base UI. Zero Radix dependencies.",
+      "url": "https://ui.goker.dev/r/coss/re-form.json"
     }
   ]
 }

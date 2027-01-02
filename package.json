@@ -15,10 +15,14 @@
     "f4player": "^2.0.2"
   },
   "scripts": {
-    "dev": "bun scripts/sync.ts && bun scripts/dev.ts",
-    "sync": "bun scripts/sync.ts",
-    "sync:remote": "bun scripts/sync.ts --remote",
-    "build": "bun scripts/sync.ts && rm -rf dist && bun build index.html --outdir dist --minify && cp CNAME dist/CNAME && cp llms.txt dist/llms.txt && cp -r r dist/r",
-    "build:ci": "bun scripts/sync.ts --remote && rm -rf dist && bun build index.html --outdir dist --minify && cp CNAME dist/CNAME && cp llms.txt dist/llms.txt && cp -r r dist/r"
+    "dev": "bun packages/re-form/scripts/build-registry.ts && bun scripts/sync.ts && bun scripts/dev.ts",
+    "sync": "bun packages/re-form/scripts/build-registry.ts && bun scripts/sync.ts",
+    "sync:remote": "bun packages/re-form/scripts/build-registry.ts && bun scripts/sync.ts --remote",
+    "test": "bun test packages/re-form/tests",
+    "build": "bun packages/re-form/scripts/build-registry.ts && bun scripts/sync.ts && rm -rf dist && bun build index.html --outdir dist --minify && cp CNAME dist/CNAME && cp llms.txt dist/llms.txt && mkdir -p dist/re-form && cp packages/re-form/llms.txt dist/re-form/llms.txt && cp -r r dist/r",
+    "build:ci": "bun packages/re-form/scripts/build-registry.ts && bun scripts/sync.ts --remote && rm -rf dist && bun build index.html --outdir dist --minify && cp CNAME dist/CNAME && cp llms.txt dist/llms.txt && mkdir -p dist/re-form && cp packages/re-form/llms.txt dist/re-form/llms.txt && cp -r r dist/r"
+  },
+  "devDependencies": {
+    "zod": "^4.6.7"
   }
 }

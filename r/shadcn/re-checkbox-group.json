@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "re-checkbox-group",
+  "type": "registry:ui",
+  "title": "ReCheckboxGroup (ReForm v2)",
+  "description": "Single-Controller multi-checkbox array field for ReForm.",
+  "author": "goker <https://goker.dev>",
+  "homepage": "https://ui.goker.dev",
+  "docs": "https://ui.goker.dev/re-form/llms.txt",
+  "dependencies": [
+    "react-hook-form"
+  ],
+  "registryDependencies": [
+    "https://ui.goker.dev/r/re-form.json",
+    "checkbox",
+    "label"
+  ],
+  "files": [
+    {
+      "path": "components/ui/re-checkbox-group.tsx",
+      "target": "components/ui/re-checkbox-group.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type * as React from \"react\";\nimport { Checkbox } from \"@/components/ui/checkbox\";\nimport { Label } from \"@/components/ui/label\";\nimport { cn } from \"@/lib/utils\";\nimport { ReFieldShell, type ReFormFieldProps } from \"./re-field-shell\";\n\nexport interface ReCheckboxGroupOption {\n  label: React.ReactNode;\n  value: string;\n  disabled?: boolean;\n}\n\nexport interface ReCheckboxGroupProps extends ReFormFieldProps {\n  options: ReCheckboxGroupOption[];\n  orientation?: \"vertical\" | \"horizontal\";\n  listClassName?: string;\n}\n\n/**\n * Single-Controller multi-checkbox array field (avoids N field subscriptions).\n */\nexport function ReCheckboxGroup({\n  className,\n  listClassName,\n  name,\n  label,\n  description,\n  required,\n  disabled,\n  options,\n  orientation = \"vertical\",\n}: ReCheckboxGroupProps) {\n  return (\n    <ReFieldShell\n      name={name}\n      label={label}\n      description={description}\n      required={required}\n      disabled={disabled}\n      className={className}\n    >\n      {({ field, id, describedBy, invalid }) => {\n        const currentValues: string[] = Array.isArray(field.value)\n          ? field.value.map(String)\n          : [];\n\n        return (\n          <div\n            role=\"group\"\n            aria-invalid={invalid}\n            aria-describedby={describedBy}\n            className={cn(\n              \"flex gap-2.5\",\n              orientation === \"horizontal\" ? \"flex-row flex-wrap\" : \"flex-col\",\n              listClassName,\n            )}\n          >\n            {options.map((opt) => {\n              const itemId = `${id}-${opt.value}`;\n              const checked = currentValues.includes(opt.value);\n              return (\n                <div key={opt.value} className=\"flex items-center gap-2\">\n                  <Checkbox\n                    id={itemId}\n                    disabled={field.disabled || opt.disabled}\n                    checked={checked}\n                    onCheckedChange={(nextChecked) => {\n                      const isOn = Boolean(nextChecked);\n                      const nextValues = isOn\n                        ? Array.from(new Set([...currentValues, opt.value]))\n                        : currentValues.filter((v) => v !== opt.value);\n                      field.onChange(nextValues);\n                    }}\n                  />\n                  <Label\n                    htmlFor={itemId}\n                    className=\"cursor-pointer font-normal\"\n                  >\n                    {opt.label}\n                  </Label>\n                </div>\n              );\n            })}\n          </div>\n        );\n      }}\n    </ReFieldShell>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "re-input-otp",
+  "type": "registry:ui",
+  "title": "ReInputOTP (ReForm v2)",
+  "description": "Pattern-driven OTP input field (e.g. xxx-xxx) for ReForm.",
+  "author": "goker <https://goker.dev>",
+  "homepage": "https://ui.goker.dev",
+  "docs": "https://ui.goker.dev/re-form/llms.txt",
+  "dependencies": [
+    "react-hook-form"
+  ],
+  "registryDependencies": [
+    "https://ui.goker.dev/r/re-form.json",
+    "input-otp"
+  ],
+  "files": [
+    {
+      "path": "components/ui/re-input-otp.tsx",
+      "target": "components/ui/re-input-otp.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport {\n  InputOTP,\n  InputOTPGroup,\n  InputOTPSeparator,\n  InputOTPSlot,\n} from \"@/components/ui/input-otp\";\nimport { ReFieldShell, type ReFormFieldProps } from \"./re-field-shell\";\n\nexport interface ReInputOTPProps extends ReFormFieldProps {\n  /** Pattern of groups separated by \"-\" (e.g. \"xxx-xxx\" or \"xxxxxx\"). */\n  pattern?: string;\n}\n\nexport function ReInputOTP({\n  className,\n  name,\n  label,\n  description,\n  required,\n  disabled,\n  pattern = \"xxx-xxx\",\n}: ReInputOTPProps) {\n  const groups = pattern.split(\"-\").filter(Boolean);\n  const maxLength = groups.reduce((acc, g) => acc + g.length, 0);\n\n  return (\n    <ReFieldShell\n      name={name}\n      label={label}\n      description={description}\n      required={required}\n      disabled={disabled}\n      className={className}\n    >\n      {({ field, id, describedBy, invalid }) => (\n        <InputOTP\n          id={id}\n          maxLength={maxLength}\n          disabled={field.disabled}\n          aria-invalid={invalid}\n          aria-describedby={describedBy}\n          value={field.value ?? \"\"}\n          onChange={field.onChange}\n          onBlur={field.onBlur}\n        >\n          {groups.map((group, groupIdx) => {\n            const offset = groups\n              .slice(0, groupIdx)\n              .reduce((acc, g) => acc + g.length, 0);\n            return (\n              <React.Fragment key={`otp-group-${groupIdx}`}>\n                <InputOTPGroup>\n                  {Array.from({ length: group.length }).map((_, slotIdx) => {\n                    const index = offset + slotIdx;\n                    return (\n                      <InputOTPSlot key={`otp-slot-${index}`} index={index} />\n                    );\n                  })}\n                </InputOTPGroup>\n                {groupIdx < groups.length - 1 && <InputOTPSeparator />}\n              </React.Fragment>\n            );\n          })}\n        </InputOTP>\n      )}\n    </ReFieldShell>\n  );\n}\n"
+    }
+  ]
+}

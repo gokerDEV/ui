@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 interface ProjectConfig {
@@ -96,6 +96,53 @@ for (const project of manifest.projects) {
         description: parsed.description ?? project.description,
         url: `${manifest.registryBase}/r/${project.id}.json`,
       });
+    }
+  }
+}
+
+// Sync internal co-located packages (e.g. packages/re-form/r/{shadcn,coss}/*.json)
+const internalPackagesDir = resolve('packages');
+if (existsSync(internalPackagesDir)) {
+  for (const pkgName of readdirSync(internalPackagesDir)) {
+    const pkgRDir = resolve(internalPackagesDir, pkgName, 'r');
+    if (!existsSync(pkgRDir)) continue;
+    for (const eco of readdirSync(pkgRDir)) {
+      const ecoDir = resolve(pkgRDir, eco);
+      if (!existsSync(ecoDir)) continue;
+      mkdirSync(`r/${eco}`, { recursive: true });
+      for (const file of readdirSync(ecoDir)) {
+        if (!file.endsWith('.json')) continue;
+        const itemId = file.replace(/\.json$/, '');
+        const rawJson = await Bun.file(resolve(ecoDir, file)).text();
+        const parsed = JSON.parse(rawJson) as {
+          type?: string;
+          title?: string;
+          description?: string;
+        };
+        const formatted = `${JSON.stringify(parsed, null, 2)}\n`;
+        const targetPath = `r/${eco}/${file}`;
+        await Bun.write(targetPath, formatted);
+        console.log(`  [pkg]    packages/${pkgName}/r/${eco}/${file}`);
+
+        catalogItems.push({
+          name: `${eco}/${itemId}`,
+          type: parsed.type ?? 'registry:component',
+          title: parsed.title ?? `${itemId} (${eco})`,
+          description: parsed.description ?? '',
+          url: `${manifest.registryBase}/r/${eco}/${file}`,
+        });
+
+        if (eco === 'shadcn') {
+          await Bun.write(`r/${file}`, formatted);
+          catalogItems.push({
+            name: itemId,
+            type: parsed.type ?? 'registry:component',
+            title: parsed.title ?? itemId,
+            description: parsed.description ?? '',
+            url: `${manifest.registryBase}/r/${file}`,
+          });
+        }
+      }
     }
   }
 }

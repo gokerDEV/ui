@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "re-slider",
+  "type": "registry:ui",
+  "title": "ReSlider (ReForm v2)",
+  "description": "Controlled Slider field for ReForm supporting both scalar and range values across Base UI and Radix UI.",
+  "author": "goker <https://goker.dev>",
+  "homepage": "https://ui.goker.dev",
+  "docs": "https://ui.goker.dev/re-form/llms.txt",
+  "dependencies": [
+    "react-hook-form"
+  ],
+  "registryDependencies": [
+    "https://ui.goker.dev/r/re-form.json",
+    "slider"
+  ],
+  "files": [
+    {
+      "path": "components/ui/re-slider.tsx",
+      "target": "components/ui/re-slider.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type * as React from \"react\";\nimport { Slider } from \"@/components/ui/slider\";\nimport { ReFieldShell, type ReFormFieldProps } from \"./re-field-shell\";\n\nexport interface ReSliderProps extends ReFormFieldProps {\n  min?: number;\n  max?: number;\n  step?: number;\n  /** Format displayed current value next to label (set false to hide). */\n  formatValue?: ((value: number | number[]) => React.ReactNode) | false;\n}\n\nexport function ReSlider({\n  className,\n  name,\n  label,\n  description,\n  required,\n  disabled,\n  min = 0,\n  max = 100,\n  step = 1,\n  formatValue = (v) => (Array.isArray(v) ? v.join(\" – \") : String(v)),\n}: ReSliderProps) {\n  return (\n    <ReFieldShell\n      name={name}\n      label={label}\n      description={description}\n      required={required}\n      disabled={disabled}\n      className={className}\n    >\n      {({ field, id, describedBy, invalid }) => {\n        const isNumberScalar = typeof field.value === \"number\";\n        const sliderValue = Array.isArray(field.value)\n          ? field.value.map(Number)\n          : [typeof field.value === \"number\" ? field.value : min];\n\n        return (\n          <div className=\"space-y-2\">\n            {formatValue !== false && (\n              <div className=\"text-muted-foreground flex justify-end font-mono text-xs\">\n                {formatValue(isNumberScalar ? sliderValue[0] ?? min : sliderValue)}\n              </div>\n            )}\n            <Slider\n              id={id}\n              min={min}\n              max={max}\n              step={step}\n              disabled={field.disabled}\n              aria-invalid={invalid}\n              aria-describedby={describedBy}\n              value={sliderValue}\n              onValueChange={(next: number | readonly number[]) => {\n                const arr = Array.isArray(next) ? [...next] : [Number(next)];\n                field.onChange(isNumberScalar ? (arr[0] ?? min) : arr);\n              }}\n            />\n          </div>\n        );\n      }}\n    </ReFieldShell>\n  );\n}\n"
+    }
+  ]
+}

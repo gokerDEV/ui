@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "re-input-group",
+  "type": "registry:ui",
+  "title": "ReInputGroup (ReForm v2)",
+  "description": "Grouped multi-field input container reading React Hook Form errors cleanly without DOM scraping.",
+  "author": "goker <https://goker.dev>",
+  "homepage": "https://ui.goker.dev",
+  "docs": "https://ui.goker.dev/re-form/llms.txt",
+  "dependencies": [
+    "react-hook-form"
+  ],
+  "registryDependencies": [
+    "https://ui.goker.dev/r/re-form.json",
+    "label"
+  ],
+  "files": [
+    {
+      "path": "components/ui/re-input-group.tsx",
+      "target": "components/ui/re-input-group.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type * as React from \"react\";\nimport { useFormContext, useFormState } from \"react-hook-form\";\nimport { Label } from \"@/components/ui/label\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface ReInputGroupProps extends React.ComponentProps<\"div\"> {\n  label?: React.ReactNode;\n  description?: React.ReactNode;\n  /** Field names contained inside this group so their validation messages render cleanly below the group without DOM scraping. */\n  names?: string[];\n  children: React.ReactNode;\n}\n\nexport function ReInputGroup({\n  children,\n  className,\n  label,\n  description,\n  names = [],\n  ...props\n}: ReInputGroupProps) {\n  const { control } = useFormContext();\n  const { errors } = useFormState({ control, name: names });\n\n  const messages: string[] = [];\n  for (const fieldName of names) {\n    const err = errors[fieldName];\n    if (err && typeof err === \"object\" && \"message\" in err && typeof err.message === \"string\") {\n      messages.push(err.message);\n    }\n  }\n\n  return (\n    <div data-slot=\"re-input-group\" className={cn(\"grid gap-1.5\", className)}>\n      {label && (\n        <Label className={cn(messages.length > 0 && \"text-destructive\")}>\n          {label}\n        </Label>\n      )}\n\n      <div\n        {...props}\n        className={cn(\n          \"border-input bg-background focus-within:ring-ring flex w-full items-center overflow-hidden rounded-md border shadow-xs transition-colors focus-within:ring-2\",\n          \"[&_input]:rounded-none [&_input]:border-0 [&_input]:shadow-none [&_input]:focus-visible:ring-0\",\n          \"[&_button]:rounded-none [&_button]:border-0\",\n          \"[&_.reform-message]:hidden\",\n          messages.length > 0 && \"border-destructive\",\n        )}\n      >\n        {children}\n      </div>\n\n      {description && (\n        <p className=\"text-muted-foreground text-xs leading-relaxed\">\n          {description}\n        </p>\n      )}\n\n      {messages.map((msg, idx) => (\n        <p\n          key={`${msg}-${idx}`}\n          role=\"alert\"\n          className=\"text-destructive text-xs font-medium\"\n        >\n          {msg}\n        </p>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

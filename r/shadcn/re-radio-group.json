@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "re-radio-group",
+  "type": "registry:ui",
+  "title": "ReRadioGroup (ReForm v2)",
+  "description": "Controlled RadioGroup field for ReForm (async edit safe).",
+  "author": "goker <https://goker.dev>",
+  "homepage": "https://ui.goker.dev",
+  "docs": "https://ui.goker.dev/re-form/llms.txt",
+  "dependencies": [
+    "react-hook-form"
+  ],
+  "registryDependencies": [
+    "https://ui.goker.dev/r/re-form.json",
+    "radio-group",
+    "label"
+  ],
+  "files": [
+    {
+      "path": "components/ui/re-radio-group.tsx",
+      "target": "components/ui/re-radio-group.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type * as React from \"react\";\nimport { Label } from \"@/components/ui/label\";\nimport { RadioGroup, RadioGroupItem } from \"@/components/ui/radio-group\";\nimport { cn } from \"@/lib/utils\";\nimport { ReFieldShell, type ReFormFieldProps } from \"./re-field-shell\";\n\nexport interface ReRadioGroupOption {\n  label: React.ReactNode;\n  value: string;\n  disabled?: boolean;\n}\n\nexport interface ReRadioGroupProps extends ReFormFieldProps {\n  options: ReRadioGroupOption[];\n  orientation?: \"vertical\" | \"horizontal\";\n  listClassName?: string;\n}\n\nexport function ReRadioGroup({\n  className,\n  listClassName,\n  name,\n  label,\n  description,\n  required,\n  disabled,\n  options,\n  orientation = \"vertical\",\n}: ReRadioGroupProps) {\n  return (\n    <ReFieldShell\n      name={name}\n      label={label}\n      description={description}\n      required={required}\n      disabled={disabled}\n      className={className}\n    >\n      {({ field, id, describedBy, invalid }) => (\n        <RadioGroup\n          value={field.value ?? \"\"}\n          disabled={field.disabled}\n          aria-invalid={invalid}\n          aria-describedby={describedBy}\n          onValueChange={(value) => field.onChange(String(value ?? \"\"))}\n          className={cn(\n            \"flex gap-2.5\",\n            orientation === \"horizontal\" ? \"flex-row flex-wrap\" : \"flex-col\",\n            listClassName,\n          )}\n        >\n          {options.map((opt) => {\n            const itemId = `${id}-${opt.value}`;\n            return (\n              <div key={opt.value} className=\"flex items-center gap-2\">\n                <RadioGroupItem\n                  id={itemId}\n                  value={opt.value}\n                  disabled={field.disabled || opt.disabled}\n                />\n                <Label htmlFor={itemId} className=\"cursor-pointer font-normal\">\n                  {opt.label}\n                </Label>\n              </div>\n            );\n          })}\n        </RadioGroup>\n      )}\n    </ReFieldShell>\n  );\n}\n"
+    }
+  ]
+}

@@ -11,6 +11,9 @@
         "droparea": "^2.0.0",
         "f4player": "^2.0.2",
       },
+      "devDependencies": {
+        "zod": "^4.6.7",
+      },
     },
   },
   "packages": {
@@ -23,5 +26,7 @@
     "droparea": ["droparea@2.0.0", "", {}, "sha512-dS4uITmTsWPSzChPSCGnHk8nrkJjJ3UNpv7ml40DqHIgcdow/KkJsuIFRXk2iKVniGgjy71ToezBhXWZy/BCXg=="],
 
     "f4player": ["f4player@2.0.2", "", {}, "sha512-OIuT20aIWt0c4GwX2IhUsGm9q/0/pcAtYLjuuOCNKyHS6WC2Ya2xtElFJ7VdizmjLNpRGeMeH820ubkd73+kiQ=="],
+
+    "zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
   }
 }

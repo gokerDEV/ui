@@ -1,0 +1,200 @@
+# ReForm v2 (`@goker/re-form`) — AI & Developer Implementation Guide (`llms.txt`)
+
+> Composable, theme-adaptive Zod + React Hook Form primitives for rapid, validated admin & CRUD forms. Works identically with **Base UI (`shadcn` v4)**, **Radix UI (`shadcn` v3/v4)**, and **coss ui** — zero `@radix-ui/*` lock-in, zero `any`, standardized Zod server error mapping.
+
+- Homepage & Registry Hub: https://ui.goker.dev
+- Core Registry JSON (shadcn / Base UI): https://ui.goker.dev/r/re-form.json
+- Full Suite Registry JSON (15 fields): https://ui.goker.dev/r/re-form-all.json
+- Self-Contained coss ui Bundle: https://ui.goker.dev/r/coss/re-form.json
+
+---
+
+## 1. Installation
+
+```bash
+# Core admin suite (ReForm, ReInput, ReTextarea, ReSelect, ReCheckbox, ReSwitch, ReWatch, ReErrorArea, ReSubmit, re-form-error)
+bunx shadcn@latest add https://ui.goker.dev/r/re-form.json
+# (Once @goker directory PR merges: bunx shadcn@latest add @goker/re-form)
+
+# Full 15-field suite (+ RePassword, ReCombobox, ReCheckboxGroup, ReRadioGroup, ReSlider, ReInputOTP, ReInputGroup)
+bunx shadcn@latest add https://ui.goker.dev/r/re-form-all.json
+
+# Self-contained coss ui / Base UI Tailwind bundle (zero shadcn ui/* prerequisites)
+bunx shadcn@latest add https://ui.goker.dev/r/coss/re-form.json
+```
+
+---
+
+## 2. Canonical Server Error Contract (Zod)
+
+ReForm v2 standardizes backend validation errors via `reFormServerErrorSchema` in `src/lib/re-form-error.ts`.
+When `onSubmit` throws an error, `<ReForm>` catches it automatically and calls `mapFormError(error, form.setError)` — routing field issues to matching `<Re*>` fields and generic errors to `<ReErrorArea />`.
+
+### Standard Backend Error Payload (NestJS + Zod / Next.js / Hono)
+
+```ts
+import { reFormServerErrorSchema } from "@/lib/re-form-error";
+
+// Recommended HTTP 400 / 422 JSON payload:
+{
+  "message": "Validation failed",
+  "code": "VALIDATION_ERROR",
+  "issues": [
+    { "path": ["email"], "message": "Email is already registered" },
+    { "path": ["profile", "age"], "message": "Must be at least 18" }
+  ]
+}
+
+// Also supported automatically:
+// 1. Direct `ZodError` (e.g. thrown by `parseContractDto(BackendDtoSchema, payload)`)
+// 2. `{ fieldErrors: { slug: ["Already taken"] } }` (`z.flattenError(err).fieldErrors`)
+// 3. Legacy NestJS `{ validations: [{ property, constraints, children }] }`
+// 4. Plain `Error` or `{ message: "..." }` -> displayed in `<ReErrorArea />`
+```
+
+---
+
+## 3. Exact Component API Reference
+
+### `<ReForm schema={...}>` (`@/components/ui/re-form`)
+- `schema`: `ZodType<T>` (required; works with Zod v3 and Zod v4)
+- `onSubmit`: `(data: T, form: UseFormReturn<T>) => Promise<boolean | void> | boolean | void`
+- `defaultValues`: `DefaultValues<T>` (initial values for create forms)
+- `values`: `T` (reactive values for **async edit forms** — syncs all controlled fields when query data arrives)
+- `resetOnSuccess`: `boolean` (default `false`; also resets when `onSubmit` returns `true`)
+- `disabled`: `boolean` (disables all fields & submit button while loading/mutating)
+- `onChange`: `(partialData: Partial<T>) => void` (uses RHF subscription, no full-form re-renders)
+- `formRef`: `React.RefObject<UseFormReturn<T> | null>`
+
+### Shared Field Props (`ReFormFieldProps`)
+Every field accepts: `name: string`, `label?: ReactNode`, `description?: ReactNode`, `required?: boolean`, `disabled?: boolean`, `className?: string` (styles outer field container).
+
+### Field Components
+- **`ReInput`**: Text, email, url, date, or `type="number"` (automatically converts `"" -> undefined` and `"42" -> 42` for `z.number()`!). Extra prop: `inputClassName`.
+- **`ReTextarea`**: Multi-line input. Extra prop: `textareaClassName`.
+- **`ReSelect`**: Controlled select (Base UI & Radix UI safe). Props: `options: { label, value, disabled? }[]`, `placeholder?`, `triggerClassName?`.
+- **`ReCheckbox`**: Inline boolean checkbox.
+- **`ReSwitch`**: Inline toggle switch (`bordered?: boolean`, default `true`).
+- **`RePassword`**: Accessible show/hide toggle using Lucide `Eye`/`EyeOff`.
+- **`ReCombobox`**: Searchable, clearable popover combobox (zero `cmdk`, zero Radix-only `asChild`). Props: `options`, `placeholder?`, `searchPlaceholder?`, `emptyMessage?`, `clearable?`.
+- **`ReCheckboxGroup`**: Single-Controller string array field (`options`, `orientation?: "vertical" | "horizontal"`).
+- **`ReRadioGroup`**: Controlled single-select radio group (`options`, `orientation?`).
+- **`ReSlider`**: Controlled scalar `number` or range `number[]` slider (`min`, `max`, `step`, `formatValue`).
+- **`ReInputOTP`**: Pattern-based OTP (`pattern="xxx-xxx"`).
+- **`ReInputGroup`**: Visual grouped inputs (`names: string[]`, `label`, `description`).
+- **`ReWatch`**: Isolated field watcher (`<ReWatch<string> name="role">{(role) => ...}</ReWatch>`).
+- **`ReErrorArea`**: Displays `root` / server errors (`role="alert"`).
+- **`ReSubmit`**: Submit button (`disableWhenPristine?: boolean`, `children: ReactNode | ((isSubmitting: boolean) => ReactNode)`).
+
+---
+
+## 4. Golden Admin Patterns (Copy-Paste)
+
+### Pattern A — Async Edit Admin Form (CRUD)
+
+```tsx
+"use client";
+
+import { z } from "zod";
+import { ReErrorArea } from "@/components/ui/re-error-area";
+import { ReForm } from "@/components/ui/re-form";
+import { ReInput } from "@/components/ui/re-input";
+import { ReSelect } from "@/components/ui/re-select";
+import { ReSubmit } from "@/components/ui/re-submit";
+import { ReSwitch } from "@/components/ui/re-switch";
+import { ReTextarea } from "@/components/ui/re-textarea";
+
+const postSchema = z.object({
+  title: z.string().min(3, "Title must be at least 3 characters"),
+  status: z.enum(["draft", "published", "archived"]),
+  priority: z.number().int().min(1).max(10),
+  summary: z.string().max(300).optional(),
+  featured: z.boolean(),
+});
+
+type PostFormValues = z.infer<typeof postSchema>;
+
+export function EditPostForm({
+  post,
+  isLoading,
+  onSave,
+}: {
+  post?: PostFormValues;
+  isLoading: boolean;
+  onSave: (values: PostFormValues) => Promise<void>;
+}) {
+  return (
+    <ReForm<PostFormValues>
+      schema={postSchema}
+      values={post}
+      disabled={isLoading}
+      onSubmit={async (data) => {
+        // Throw backend Zod error payload directly — ReForm maps it automatically
+        await onSave(data);
+      }}
+    >
+      <ReInput name="title" label="Title" required />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <ReSelect
+          name="status"
+          label="Status"
+          options={[
+            { label: "Draft", value: "draft" },
+            { label: "Published", value: "published" },
+            { label: "Archived", value: "archived" },
+          ]}
+        />
+        <ReInput name="priority" type="number" label="Priority (1–10)" />
+      </div>
+      <ReTextarea name="summary" label="Summary" rows={3} />
+      <ReSwitch
+        name="featured"
+        label="Featured"
+        description="Pin this post at the top of the homepage."
+      />
+      <ReErrorArea />
+      <ReSubmit disableWhenPristine>
+        {(busy) => (busy ? "Saving..." : "Save Changes")}
+      </ReSubmit>
+    </ReForm>
+  );
+}
+```
+
+### Pattern B — Two-Stage BFF / Orval Form Validation
+
+```tsx
+import { parseContractDto } from "@/lib/re-form-error";
+
+// Stage 1: ReForm validates UI-friendly schema (e.g. comma-separated tags string)
+// Stage 2: Transform to backend DTO and guard with Orval Zod schema before mutating
+const handleSubmit = async (uiValues: UiFormValues) => {
+  const dto = parseContractDto(CreatePostDtoSchema, {
+    ...uiValues,
+    tags: uiValues.tagsText.split(",").map((t) => t.trim()).filter(Boolean),
+  });
+  await mutateAsync({ data: dto });
+};
+```
+
+### Pattern C — Conditional Fields Without Full Re-Render
+
+```tsx
+<ReWatch<string> name="status">
+  {(status) =>
+    status === "published" ? (
+      <ReInput name="publishedAt" type="date" label="Publish Date" />
+    ) : null
+  }
+</ReWatch>
+```
+
+---
+
+## 5. Rules & Anti-Patterns for AI Agents
+
+1. **DO NOT** wrap `<ReForm>` in an extra `<FormProvider>` or `<form>`. `<ReForm>` renders both.
+2. **DO NOT** swallow API errors in `onSubmit` `try/catch` — let backend errors bubble to `<ReForm>` so `mapFormError` populates field messages and `<ReErrorArea />`.
+3. **USE `values={record}`** (not `defaultValues`) on async edit forms so `ReSelect`, `ReSwitch`, `ReRadioGroup`, and `ReSlider` update when data loads.
+4. **USE `disableWhenPristine`** on `<ReSubmit>` in edit forms to prevent redundant PUT/PATCH calls.
+5. **USE `<ReWatch>`** for conditional fields instead of calling `form.watch()` at the top of the form component.
